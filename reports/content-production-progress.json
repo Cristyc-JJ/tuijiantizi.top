@@ -1,0 +1,309 @@
+{
+  "version": "4.0",
+  "baseline_articles_count": 8,
+  "target_new_articles": 36,
+  "completed_new_articles": 6,
+  "expanded_existing_articles": 0,
+  "existing_articles": [
+    {
+      "slug": "tizi-tuijian-buying-guide",
+      "cjk_chars": 3460,
+      "expanded": false
+    },
+    {
+      "slug": "client-subscription-setup",
+      "cjk_chars": 2349,
+      "expanded": false
+    },
+    {
+      "slug": "iplc-iepl-bgp-stability",
+      "cjk_chars": 2328,
+      "expanded": false
+    },
+    {
+      "slug": "cheap-vs-value-tizi-cost",
+      "cjk_chars": 2291,
+      "expanded": false
+    },
+    {
+      "slug": "tizi-buying-checklist-and-risks",
+      "cjk_chars": 1171,
+      "expanded": false
+    },
+    {
+      "slug": "tizi-glossary-and-protocols",
+      "cjk_chars": 1082,
+      "expanded": false
+    },
+    {
+      "slug": "tizi-budget-allocation-guide",
+      "cjk_chars": 691,
+      "expanded": false
+    },
+    {
+      "slug": "tizi-network-troubleshooting",
+      "cjk_chars": 689,
+      "expanded": false
+    }
+  ],
+  "new_articles": [
+    {
+      "id": "A01",
+      "title": "梯子推荐不能只看每月多少钱：从有效流量计算真实使用成本",
+      "slug": "a01-effective-traffic-real-cost",
+      "file": "src/content/articles/a01-effective-traffic-real-cost.md",
+      "url": "/articles/a01-effective-traffic-real-cost/",
+      "cjk_chars": 10513,
+      "saved": true,
+      "verified": true,
+      "dedup_passed": true,
+      "publishable": true,
+      "status": "completed"
+    },
+    {
+      "id": "A02",
+      "title": "买了大流量梯子却用不完：如何通过一个月的使用记录调整套餐",
+      "slug": "a02-large-traffic-usage-log-adjustment",
+      "file": "src/content/articles/a02-large-traffic-usage-log-adjustment.md",
+      "url": "/articles/a02-large-traffic-usage-log-adjustment/",
+      "cjk_chars": 10690,
+      "saved": true,
+      "verified": true,
+      "dedup_passed": true,
+      "publishable": true,
+      "status": "completed"
+    },
+    {
+      "id": "A03",
+      "title": "低价梯子的隐形成本：额外流量、续费差价与备用服务费用",
+      "slug": "a03-low-price-tizi-hidden-costs",
+      "file": "src/content/articles/a03-low-price-tizi-hidden-costs.md",
+      "url": "/articles/a03-low-price-tizi-hidden-costs/",
+      "cjk_chars": 10695,
+      "saved": true,
+      "verified": true,
+      "dedup_passed": true,
+      "publishable": true,
+      "status": "completed"
+    },
+    {
+      "id": "A04",
+      "title": "年付梯子到底能省多少钱：不同使用月份下的盈亏平衡计算",
+      "slug": "a04-annual-tizi-breakeven-analysis",
+      "status": "completed",
+      "file": "src/content/articles/a04-annual-tizi-breakeven-analysis.md",
+      "url": "/articles/a04-annual-tizi-breakeven-analysis/",
+      "cjk_chars": 10071,
+      "saved": true,
+      "verified": true,
+      "dedup_passed": true,
+      "publishable": true
+    },
+    {
+      "id": "A05",
+      "title": "不限时梯子套餐适合谁：低频使用者的一年流量账本",
+      "slug": "a05-onetime-traffic-low-frequency-ledger",
+      "status": "completed",
+      "file": "src\\content\\articles\\a05-onetime-traffic-low-frequency-ledger.md",
+      "url": "/articles/a05-onetime-traffic-low-frequency-ledger/",
+      "cjk_chars": 9873,
+      "saved": true,
+      "verified": true,
+      "dedup_passed": true,
+      "publishable": false
+    },
+    {
+      "id": "A06",
+      "title": "优惠码便宜并不等于套餐划算：折前、折后与续费价格怎么比较",
+      "slug": "a06-promo-code-vs-renewal-cost",
+      "status": "completed",
+      "file": "src\\content\\articles\\a06-promo-code-vs-renewal-cost.md",
+      "url": "/articles/a06-promo-code-vs-renewal-cost/",
+      "cjk_chars": 10613,
+      "saved": true,
+      "verified": true,
+      "dedup_passed": true,
+      "publishable": true
+    },
+    {
+      "id": "B01",
+      "title": "一个人同时使用手机、电脑和平板，梯子套餐应该怎么选",
+      "slug": "b01-single-user-multi-device-plan",
+      "status": "pending"
+    },
+    {
+      "id": "B02",
+      "title": "经常在家庭宽带、公司网络和手机热点之间切换，怎样选择梯子",
+      "slug": "b02-multi-network-switching-selection",
+      "status": "pending"
+    },
+    {
+      "id": "B03",
+      "title": "每天只使用少量流量的人，有必要购买大流量梯子吗",
+      "slug": "b03-light-daily-user-traffic-need",
+      "status": "pending"
+    },
+    {
+      "id": "B04",
+      "title": "只在工作时间使用梯子的人，怎样比较不同付费方案",
+      "slug": "b04-work-hours-only-plan-comparison",
+      "status": "pending"
+    },
+    {
+      "id": "B05",
+      "title": "经常出差的人选择梯子，需要核对哪些设备与网络条件",
+      "slug": "b05-frequent-traveler-device-checklist",
+      "status": "pending"
+    },
+    {
+      "id": "B06",
+      "title": "已经有一个梯子的用户，是否需要准备第二个备用服务",
+      "slug": "b06-backup-tizi-necessity-analysis",
+      "status": "pending"
+    },
+    {
+      "id": "C01",
+      "title": "同一个梯子白天很快、晚上很慢：如何判断瓶颈来自哪里",
+      "slug": "c01-daytime-fast-evening-slow-bottleneck",
+      "status": "pending"
+    },
+    {
+      "id": "C02",
+      "title": "梯子测速达到200Mbps，为什么日常网页依然加载缓慢",
+      "slug": "c02-high-speedtest-slow-browsing",
+      "status": "pending"
+    },
+    {
+      "id": "C03",
+      "title": "如何用七天使用记录评估一个梯子是否适合长期订阅",
+      "slug": "c03-seven-day-evaluation-log",
+      "status": "pending"
+    },
+    {
+      "id": "C04",
+      "title": "同一家机场的不同地区节点为什么表现差异很大",
+      "slug": "c04-same-provider-region-variance",
+      "status": "pending"
+    },
+    {
+      "id": "C05",
+      "title": "梯子换节点之后速度恢复了，能否证明原来的线路存在故障",
+      "slug": "c05-node-switch-recovery-diagnosis",
+      "status": "pending"
+    },
+    {
+      "id": "C06",
+      "title": "梯子连接正常却打不开某个网站：连接状态与服务可用性的区别",
+      "slug": "c06-connected-but-site-unreachable",
+      "status": "pending"
+    },
+    {
+      "id": "D01",
+      "title": "如何阅读机场套餐详情页：购买按钮之前需要确认的20项信息",
+      "slug": "d01-reading-plan-detail-20-checks",
+      "status": "pending"
+    },
+    {
+      "id": "D02",
+      "title": "一个机场没有公布节点数量，是否影响梯子推荐判断",
+      "slug": "d02-undisclosed-node-count-impact",
+      "status": "pending"
+    },
+    {
+      "id": "D03",
+      "title": "机场介绍写着企业级专线，普通用户能从哪些公开资料进行核验",
+      "slug": "d03-verifying-enterprise-line-claims",
+      "status": "pending"
+    },
+    {
+      "id": "D04",
+      "title": "机场套餐更新后，老用户应该怎样判断自己的购买权益是否变化",
+      "slug": "d04-plan-update-existing-user-rights",
+      "status": "pending"
+    },
+    {
+      "id": "D05",
+      "title": "机场支持很多设备与真正不限设备有什么区别",
+      "slug": "d05-many-devices-vs-unlimited-devices",
+      "status": "pending"
+    },
+    {
+      "id": "D06",
+      "title": "梯子品牌出现短暂服务异常时，用户应该如何评估是否续费",
+      "slug": "d06-temporary-outage-renewal-eval",
+      "status": "pending"
+    },
+    {
+      "id": "E01",
+      "title": "推荐梯子榜的12家品牌，怎样根据实际预算缩小选择范围",
+      "slug": "e01-narrowing-12-brands-by-budget",
+      "status": "pending"
+    },
+    {
+      "id": "E02",
+      "title": "边缘节点的不同套餐应该如何比较：从使用需求到购买周期",
+      "slug": "e02-edgenova-plan-comparison-guide",
+      "status": "pending"
+    },
+    {
+      "id": "E03",
+      "title": "边缘节点与其他机场如何公平比较：价格、流量、接入方式和资料透明度",
+      "slug": "e03-edgenova-fair-comparison-method",
+      "status": "pending"
+    },
+    {
+      "id": "E04",
+      "title": "12家机场品牌的套餐计费方式研究：周期付费、一次性流量与实际配额",
+      "slug": "e04-12-brands-billing-models-study",
+      "status": "pending"
+    },
+    {
+      "id": "E05",
+      "title": "推荐梯子榜的品牌资料为什么需要持续复核",
+      "slug": "e05-why-brand-data-needs-reverification",
+      "status": "pending"
+    },
+    {
+      "id": "E06",
+      "title": "梯子排行榜的排名数字意味着什么：商业推荐、收录顺序和性能证据",
+      "slug": "e06-what-ranking-numbers-mean",
+      "status": "pending"
+    },
+    {
+      "id": "F01",
+      "title": "2026梯子推荐年度价格研究：现有品牌套餐结构的变化与选择条件",
+      "slug": "f01-2026-annual-pricing-structure-study",
+      "status": "pending"
+    },
+    {
+      "id": "F02",
+      "title": "从2026年过渡到2027年，现有梯子用户应该重新检查哪些信息",
+      "slug": "f02-2026-to-2027-user-recheck-guide",
+      "status": "pending"
+    },
+    {
+      "id": "F03",
+      "title": "2027梯子推荐的购买判断框架：价格、使用量、线路和设备策略",
+      "slug": "f03-2027-buying-decision-framework",
+      "status": "pending"
+    },
+    {
+      "id": "F04",
+      "title": "2027年低预算梯子选择计划：按照实际月流量建立年度预算",
+      "slug": "f04-2027-low-budget-annual-plan",
+      "status": "pending"
+    },
+    {
+      "id": "F05",
+      "title": "2027年多设备梯子选择计划：如何避免为重复功能投入额外费用",
+      "slug": "f05-2027-multi-device-cost-avoidance",
+      "status": "pending"
+    },
+    {
+      "id": "F06",
+      "title": "2027年如何建立自己的梯子使用评估档案",
+      "slug": "f06-2027-personal-evaluation-archive",
+      "status": "pending"
+    }
+  ]
+}

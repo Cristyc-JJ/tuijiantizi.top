@@ -1,0 +1,43 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_URL } from '@/data/seo-keywords';
+---
+
+<BaseLayout
+  title="页面未找到（404）｜推荐梯子榜"
+  description="您访问的页面不存在或已迁移，请返回推荐梯子榜首页或查看12家品牌总榜。"
+  canonical={`${SITE_URL}/404/`}
+  robots="noindex, follow"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '404', url: '/404/' }]}
+>
+  <section class="glass-panel not-found">
+    <span class="rank-numeral rank-numeral-orange code-404">404</span>
+    <h1>未找到该页面</h1>
+    <p>您请求的 URL 不存在或尚未收录。您可以从以下核心入口继续浏览推荐梯子榜：</p>
+    <div class="nf-actions">
+      <a href="/" class="btn btn-primary">返回梯子推荐首页</a>
+      <a href="/rankings/" class="btn btn-glass">查看 12 家梯子排行榜</a>
+      <a href="/brands/edge-node/" class="btn btn-glass">查看边缘节点档案</a>
+      <a href="/search/" class="btn btn-glass">全站搜索</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    text-align: center;
+    padding: 3rem 1.5rem;
+  }
+  .code-404 {
+    display: block;
+    font-size: 4.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+    margin-top: 1.5rem;
+  }
+</style>

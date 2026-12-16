@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none">
+  <defs>
+    <linearGradient id="ogbg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111318"/>
+      <stop offset="55%" stop-color="#1B1E25"/>
+      <stop offset="100%" stop-color="#111318"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#ogbg)"/>
+  <circle cx="980" cy="140" r="260" fill="#FF713D" fill-opacity="0.12"/>
+  <circle cx="240" cy="520" r="220" fill="#DDE3EB" fill-opacity="0.06"/>
+  <rect x="52" y="52" width="1096" height="526" rx="22" fill="#1B1E25" fill-opacity="0.88" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+  <rect x="96" y="108" width="76" height="76" rx="16" fill="#252A33" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+  <path d="M114 162H129V147H144V132H158" stroke="#DDE3EB" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="158" cy="132" r="5" fill="#FF713D"/>
+  <text x="196" y="146" fill="#F4F6FA" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="34" font-weight="800">推荐梯子榜</text>
+  <text x="196" y="180" fill="#AEB6C3" font-family="ui-monospace, monospace" font-size="20" font-weight="600">tuijiantizi.top · 4D 液态玻璃立体排行榜</text>
+  <line x1="96" y1="224" x2="1104" y2="224" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+  <text x="96" y="302" fill="#F4F6FA" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="50" font-weight="800">2026–2027 梯子推荐排行榜</text>
+  <text x="96" y="366" fill="#AEB6C3" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="27">高速 · 稳定 · 好用 · 高性价比 · 12 家机场品牌实核资料库</text>
+  <rect x="96" y="430" width="330" height="78" rx="12" fill="rgba(255,113,61,0.14)" stroke="rgba(255,113,61,0.5)" stroke-width="1.5"/>
+  <text x="120" y="462" fill="#FF895E" font-family="ui-monospace, monospace" font-size="16" font-weight="700">TOP 01 唯一重点主推</text>
+  <text x="120" y="492" fill="#F4F6FA" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700">边缘节点 EdgeNova</text>
+  <rect x="454" y="430" width="300" height="78" rx="12" fill="#252A33" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+  <text x="478" y="462" fill="#AEB6C3" font-family="ui-monospace, monospace" font-size="16" font-weight="700">收录品牌规模</text>
+  <text x="478" y="492" fill="#F4F6FA" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700">12 家完整档案</text>
+  <rect x="782" y="430" width="322" height="78" rx="12" fill="#252A33" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+  <text x="806" y="462" fill="#AEB6C3" font-family="ui-monospace, monospace" font-size="16" font-weight="700">资料核验原则</text>
+  <text x="806" y="492" fill="#F4F6FA" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700">来源可溯 · 不编造实测</text>
+</svg>

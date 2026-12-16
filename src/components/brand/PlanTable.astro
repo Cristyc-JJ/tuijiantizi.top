@@ -1,0 +1,88 @@
+---
+import type { PlanItem } from '@/data/plans';
+
+interface Props {
+  plans: PlanItem[];
+  showBrandColumn?: boolean;
+}
+
+const { plans, showBrandColumn = true } = Astro.props;
+---
+
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        {showBrandColumn && <th>品牌</th>}
+        <th>套餐名称</th>
+        <th>周期</th>
+        <th>标价 / 折后参考</th>
+        <th>流量配额</th>
+        <th>倍率</th>
+        <th>折算月均 / 单GB</th>
+        <th>核验状态</th>
+      </tr>
+    </thead>
+    <tbody>
+      {plans.map((p) => (
+        <tr>
+          {showBrandColumn && (
+            <td>
+              <a href={`/brands/${p.brandSlug}/`} class="brand-cell-link">{p.brandName}</a>
+            </td>
+          )}
+          <td>
+            <strong>{p.planName}</strong>
+            <div class="plan-subnote">{p.discountNote}</div>
+          </td>
+          <td><span class="badge badge-silver">{p.cycle}</span></td>
+          <td class="tabular-nums">
+            <strong>¥{p.listPriceRmb}</strong>
+            {p.discountedPriceRmb !== null && (
+              <span class="discount-tag">（折后约 ¥{p.discountedPriceRmb}）</span>
+            )}
+          </td>
+          <td class="tabular-nums">
+            {p.trafficGb !== null ? `${p.trafficGb} GB` : '待核实'}
+            <div class="plan-subnote">{p.trafficType}</div>
+          </td>
+          <td class="tabular-nums">{p.multiplier !== null ? `${p.multiplier}x` : '待核实'}</td>
+          <td class="tabular-nums">
+            {p.effectiveMonthlyCostRmb !== null ? `¥${p.effectiveMonthlyCostRmb.toFixed(2)}/月` : '一次性'}
+            {p.unitPricePerGbRmb !== null && (
+              <div class="plan-subnote">约 ¥{p.unitPricePerGbRmb.toFixed(3)}/GB</div>
+            )}
+          </td>
+          <td>
+            <span class:list={['badge', p.status === '存在冲突' || p.status === '待核实' ? 'badge-warning' : 'badge-primary']}>
+              {p.status}
+            </span>
+            <div class="plan-subnote">{p.verifiedDate}</div>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .brand-cell-link {
+    font-weight: 700;
+    color: var(--primary-hover);
+    white-space: nowrap;
+  }
+
+  .plan-subnote {
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-top: 0.18rem;
+    line-height: 1.4;
+  }
+
+  .discount-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    color: var(--primary-hover);
+    font-weight: 600;
+  }
+</style>

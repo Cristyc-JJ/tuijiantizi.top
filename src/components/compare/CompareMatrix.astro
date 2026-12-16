@@ -1,0 +1,258 @@
+---
+import { BRANDS } from '@/data/brands';
+
+interface Props {
+  defaultSlugs?: string[];
+}
+
+const { defaultSlugs = ['edge-node', 'jilianyun', 'guangnianti'] } = Astro.props;
+const serializedBrands = JSON.stringify(
+  BRANDS.map((b) => ({
+    rank: b.rank,
+    slug: b.slug,
+    name: b.name,
+    englishName: b.englishName,
+    logoPath: b.logoPath,
+    shortDesc: b.positioning,
+    monthlyPriceDisplay: b.monthlyPriceDisplay,
+    annualPriceDisplay: b.annualPriceDisplay,
+    trafficRangeDisplay: b.trafficRangeDisplay,
+    multiplierDisplay: b.multiplierDisplay,
+    routeType: b.routeType,
+    nodeCountDisplay: b.nodeCountDisplay,
+    protocols: b.protocols.join(' / '),
+    clients: b.universalSubSupport.clients.join('、'),
+    universalStatus: b.universalSubSupport.status,
+    deviceConcurrency: b.deviceConcurrency,
+    promoCode: b.promoCode,
+    refundPolicy: b.refundPolicy,
+    overallStatus: b.overallStatus,
+    lastVerifiedDate: b.lastVerifiedDate,
+    registerUrl: b.registerUrl,
+  }))
+);
+---
+
+<section class="compare-widget glass-panel" id="brand-compare-tool">
+  <div class="compare-header">
+    <div>
+      <h3>3D 液态玻璃多品牌横向对比矩阵（手动选择 2–5 家）</h3>
+      <p class="compare-sub">默认带入边缘节点，可自由取消或勾选任意 2–5 家品牌并排核对月付、年付、流量、倍率、线路、协议与退款规则。</p>
+    </div>
+    <span class="badge badge-primary" id="compare-count-badge">已选 {defaultSlugs.length} / 5 家</span>
+  </div>
+
+  <div class="compare-selector" role="group" aria-label="选择要对比的品牌">
+    {BRANDS.map((b) => (
+      <label class="compare-chip">
+        <input
+          type="checkbox"
+          class="compare-cb"
+          value={b.slug}
+          checked={defaultSlugs.includes(b.slug)}
+        />
+        <span>{String(b.rank).padStart(2, '0')} {b.name}</span>
+      </label>
+    ))}
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table compare-matrix-table" id="compare-matrix-table">
+      <thead id="compare-thead"></thead>
+      <tbody id="compare-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<script is:inline define:vars={{ serializedBrands }}>
+  (function () {
+    const brands = JSON.parse(serializedBrands);
+    const checkboxes = Array.from(document.querySelectorAll('.compare-cb'));
+    const badge = document.getElementById('compare-count-badge');
+    const thead = document.getElementById('compare-thead');
+    const tbody = document.getElementById('compare-tbody');
+
+    if (!thead || !tbody) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const urlBrands = params.get('brands');
+    if (urlBrands) {
+      const wanted = urlBrands.split(',').slice(0, 5);
+      checkboxes.forEach((cb) => {
+        cb.checked = wanted.includes(cb.value);
+      });
+    }
+
+    const rows = [
+      { label: '月付 / 季 / 半年参考', key: 'monthlyPriceDisplay' },
+      { label: '年付套餐参考', key: 'annualPriceDisplay' },
+      { label: '流量配额与一次性包', key: 'trafficRangeDisplay' },
+      { label: '流量倍率规则', key: 'multiplierDisplay' },
+      { label: '线路与节点规模', key: 'routeAndNodes' },
+      { label: '支持协议', key: 'protocols' },
+      { label: '接入方式（通用订阅）', key: 'universalStatus' },
+      { label: '兼容客户端', key: 'clients' },
+      { label: '设备并发政策', key: 'deviceConcurrency' },
+      { label: '参考优惠码', key: 'promoCode' },
+      { label: '退款规则', key: 'refundPolicy' },
+    ];
+
+    function render() {
+      const selectedSlugs = checkboxes.filter((c) => c.checked).map((c) => c.value);
+      if (badge) badge.textContent = `已选 ${selectedSlugs.length} / 5 家`;
+
+      const selected = selectedSlugs
+        .map((s) => brands.find((b) => b.slug === s))
+        .filter(Boolean);
+
+      if (selected.length < 2) {
+        thead.innerHTML = '<tr><th>对比维度</th><th>提示</th></tr>';
+        tbody.innerHTML = '<tr><td>选择要求</td><td>请至少勾选 2 家品牌进行横向对比（最多 5 家）。</td></tr>';
+        return;
+      }
+
+      thead.innerHTML =
+        '<tr><th>对比字段</th>' +
+        selected
+          .map(
+            (b) =>
+              `<th class="matrix-brand-th">
+                <div class="mb-head">
+                  <img src="${b.logoPath}" alt="${b.name}" width="32" height="32" />
+                  <div>
+                    <div class="mb-title">${String(b.rank).padStart(2, '0')} ${b.name}</div>
+                    <div class="mb-sub">${b.overallStatus} · ${b.lastVerifiedDate}</div>
+                  </div>
+                </div>
+                <div class="mb-desc">${b.shortDesc}</div>
+                <a href="/brands/${b.slug}/" class="mb-link">详细档案 →</a>
+              </th>`
+          )
+          .join('') +
+        '</tr>';
+
+      tbody.innerHTML =
+        rows
+          .map((r) => {
+            return (
+              '<tr><td><strong>' +
+              r.label +
+              '</strong></td>' +
+              selected
+                .map((b) => {
+                  const val = r.key === 'routeAndNodes' ? `${b.routeType}（${b.nodeCountDisplay}）` : b[r.key];
+                  return `<td>${val}</td>`;
+                })
+                .join('') +
+              '</tr>'
+            );
+          })
+          .join('') +
+        '<tr><td><strong>注册入口</strong></td>' +
+        selected
+          .map(
+            (b) =>
+              `<td><a href="${b.registerUrl}" target="_blank" rel="sponsored noopener noreferrer" class="btn btn-primary btn-sm">前往注册</a></td>`
+          )
+          .join('') +
+        '</tr>';
+    }
+
+    checkboxes.forEach((cb) => {
+      cb.addEventListener('change', function () {
+        const checkedCount = checkboxes.filter((c) => c.checked).length;
+        if (checkedCount > 5) {
+          cb.checked = false;
+          return;
+        }
+        render();
+      });
+    });
+
+    render();
+  })();
+</script>
+
+<style>
+  .compare-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .compare-header h3 {
+    margin-bottom: 0.25rem;
+  }
+
+  .compare-sub {
+    margin: 0;
+    font-size: 0.85rem;
+  }
+
+  .compare-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .compare-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.38rem 0.7rem;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .compare-chip:has(input:checked) {
+    background: var(--primary-soft);
+    border-color: var(--primary-border);
+    color: #FFB094;
+  }
+
+  :global(.matrix-brand-th) {
+    min-width: 190px;
+  }
+
+  :global(.mb-head) {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 0.35rem;
+  }
+
+  :global(.mb-title) {
+    font-size: 0.92rem;
+    color: var(--text-primary);
+  }
+
+  :global(.mb-sub) {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  :global(.mb-desc) {
+    font-size: 0.74rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    white-space: normal;
+    line-height: 1.4;
+    margin-bottom: 0.35rem;
+  }
+
+  :global(.mb-link) {
+    font-size: 0.76rem;
+    color: var(--primary-hover);
+  }
+</style>

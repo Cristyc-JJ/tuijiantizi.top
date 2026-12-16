@@ -1,0 +1,65 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { LAST_VERIFIED_DATE, SITE_URL } from '@/data/seo-keywords';
+---
+
+<BaseLayout
+  title="全站搜索｜推荐梯子榜（tuijiantizi.top）"
+  description="通过 Pagefind 站内全文检索 12 家梯子品牌档案、套餐价格、选购指南与客户端教程。"
+  canonical={`${SITE_URL}/search/`}
+  robots="noindex, follow"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '站内搜索', url: '/search/' },
+  ]}
+  updatedDate={LAST_VERIFIED_DATE}
+>
+  <section class="glass-panel page-intro">
+    <span class="badge badge-primary">Pagefind 静态全文检索</span>
+    <h1>全站搜索：梯子品牌、套餐与深度文章</h1>
+    <p>输入品牌名（如“边缘节点”“极连云”“光年梯”）、协议（VLESS、Hysteria 2）或关键词（年付、倍率、Clash）进行站内检索。</p>
+  </section>
+
+  <section class="glass-panel search-box-panel">
+    <div id="pagefind-search"></div>
+  </section>
+
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', function () {
+      if (typeof PagefindUI === 'undefined') {
+        var el = document.getElementById('pagefind-search');
+        if (el) el.innerHTML = '<p>搜索索引将在执行生产构建（npm run build）生成 Pagefind 索引后自动启用。</p>';
+        return;
+      }
+      var ui = new PagefindUI({
+        element: '#pagefind-search',
+        showSubResults: true,
+        showImages: false,
+        translations: {
+          placeholder: '搜索梯子推荐、品牌、套餐、协议...',
+          zero_results: '未找到与 [SEARCH_TERM] 相关的页面，请尝试缩短关键词。',
+        },
+      });
+      var q = new URLSearchParams(window.location.search).get('q');
+      if (q) ui.triggerSearch(q);
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .page-intro {
+    margin-bottom: 1.5rem;
+  }
+  .page-intro h1 {
+    margin-top: 0.65rem;
+  }
+  .search-box-panel {
+    --pagefind-ui-primary: #FF6B38;
+    --pagefind-ui-text: #F8FAFC;
+    --pagefind-ui-background: rgba(44, 52, 66, 0.85);
+    --pagefind-ui-border: rgba(226, 232, 240, 0.24);
+    --pagefind-ui-tag: #363F50;
+  }
+</style>

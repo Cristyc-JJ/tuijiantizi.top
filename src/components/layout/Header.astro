@@ -1,0 +1,276 @@
+---
+import { TOP_NAV_ITEMS, MEGA_MENU_COLS } from '@/data/navigation';
+import Icon from '@/components/common/Icon.astro';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobile-drawer-toggle"
+        aria-label="打开导航菜单"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+      >
+        <Icon name="menu" size={20} />
+      </button>
+
+      <a href="/" class="brand-link" aria-label="推荐梯子榜首页">
+        <img
+          src="/logos/brand-logo-horizontal.svg"
+          alt="推荐梯子榜 tuijiantizi.top"
+          width="216"
+          height="40"
+          class="brand-logo-desktop"
+        />
+        <img
+          src="/logos/brand-logo-mobile.svg"
+          alt="推荐梯子榜"
+          width="142"
+          height="32"
+          class="brand-logo-mobile"
+        />
+      </a>
+    </div>
+
+    <nav class="top-nav" aria-label="高频主导航">
+      {TOP_NAV_ITEMS.map((item) => {
+        const clean = item.href.split('#')[0];
+        const active = clean === '/' ? currentPath === '/' : currentPath.startsWith(clean);
+        return (
+          <a href={item.href} class:list={['top-nav-link', { active }]} aria-current={active ? 'page' : undefined}>
+            {item.label}
+          </a>
+        );
+      })}
+
+      <!-- Mega Menu Trigger -->
+      <div class="mega-wrap">
+        <button
+          type="button"
+          class="top-nav-link mega-trigger"
+          id="mega-menu-btn"
+          aria-expanded="false"
+          aria-controls="mega-menu-panel"
+        >
+          <span>全站专题</span>
+          <Icon name="chevron-down" size={14} />
+        </button>
+
+        <div id="mega-menu-panel" class="mega-panel glass-panel" hidden>
+          <div class="mega-grid">
+            {MEGA_MENU_COLS.map((col) => (
+              <div class="mega-col">
+                <h3>{col.title}</h3>
+                <ul>
+                  {col.items.map((sub) => (
+                    <li><a href={sub.href}>{sub.label}</a></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="header-actions">
+      <a href="/search/" class="btn btn-glass btn-sm search-trigger" aria-label="站内搜索">
+        <Icon name="search" size={15} />
+        <span class="search-label">搜索</span>
+      </a>
+      <a href="/brands/edge-node/" class="btn btn-primary btn-sm header-featured-cta">
+        <span>边缘节点</span>
+        <Icon name="arrow-right" size={14} />
+      </a>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    const btn = document.getElementById('mega-menu-btn');
+    const panel = document.getElementById('mega-menu-panel');
+    if (!btn || !panel) return;
+
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      const willOpen = panel.hidden;
+      panel.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!panel.hidden && !panel.contains(e.target) && e.target !== btn) {
+        panel.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !panel.hidden) {
+        panel.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  })();
+</script>
+
+<style>
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 0;
+  }
+
+  .mobile-menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--text-primary);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .brand-logo-mobile {
+    display: none;
+  }
+
+  .top-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .top-nav-link {
+    padding: 0.42rem 0.72rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border-radius: var(--radius-md);
+    white-space: nowrap;
+    border: 1px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .top-nav-link:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.10);
+  }
+
+  .top-nav-link.active {
+    color: #FFB094;
+    background: var(--primary-soft);
+    border-color: var(--primary-border);
+  }
+
+  .mega-wrap {
+    position: relative;
+  }
+
+  .mega-panel {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: -80px;
+    width: 620px;
+    padding: 1.25rem;
+    z-index: 80;
+    background: rgba(36, 43, 55, 0.96);
+  }
+
+  .mega-panel[hidden] {
+    display: none;
+  }
+
+  .mega-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .mega-col h3 {
+    font-size: 0.78rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.6rem;
+  }
+
+  .mega-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .mega-col li {
+    margin-bottom: 0.35rem;
+  }
+
+  .mega-col a {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+  }
+
+  .mega-col a:hover {
+    color: var(--text-primary);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 1160px) {
+    .top-nav {
+      display: none;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .mobile-menu-btn {
+      display: inline-flex;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .brand-logo-desktop {
+      display: none;
+    }
+    .brand-logo-mobile {
+      display: block;
+    }
+    .search-label {
+      display: none;
+    }
+    .header-featured-cta {
+      padding: 0.42rem 0.65rem;
+      font-size: 0.78rem;
+    }
+  }
+</style>

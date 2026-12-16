@@ -1,0 +1,84 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FAQSection from '@/components/articles/FAQSection.astro';
+import { SEO_PAGES, LAST_VERIFIED_DATE } from '@/data/seo-keywords';
+
+const seo = SEO_PAGES['/faq/'];
+
+const faqs = [
+  {
+    question: '推荐梯子榜与普通“机场博客”有什么区别？',
+    answer:
+      '本站以“梯子推荐”与消费决策为核心业务，围绕预算、有效流量、年付折算与客户端兼容建立可计算的工具台，并对所有品牌区分官方确认、第三方公开资料、存在冲突与待核实状态，不编造实测跑分或用户评论。',
+  },
+  {
+    question: '为什么边缘节点（EdgeNova）排在 TOP 01？这代表它一定最快最稳吗？',
+    answer:
+      '不代表。TOP 01 仅表明边缘节点是推荐梯子榜的唯一重点商业推荐品牌，并非客观性能测试第一名。我们在边缘节点档案中同样如实保留了第三方 2026-10-25 单次样本边界与 2026-12-15 单源异常反馈观察记录。',
+  },
+  {
+    question: '为什么榴莲云的注册链接是 HTTP 而不是 HTTPS？',
+    answer:
+      '本站严格保留原始指定的注册链接 http://853vip01.liulianyunaff.com/#/?code=cFwn3C3v，不擅自修改协议为 HTTPS。在确认安全跳转之前，该入口已列为待确认事项，若访问请勿复用其他重要网站的密码。',
+  },
+  {
+    question: '年付套餐写着“45GB/月”或“50GB/月”，是指一年一共 45GB 吗？',
+    answer:
+      '不是。周期型年付（如边缘节点 ¥98/年、极连云 ¥96/年、光年梯 ¥89/年）标注的 45GB–60GB 均为“每月刷新配额”，当月未用完通常不累计到下月；只有一次性不限时套餐（如 100GB/450GB/600GB）才是总流量包。',
+  },
+  {
+    question: '流量倍率 1x 和 2x 在实际使用中有什么区别？',
+    answer:
+      '在 1x 倍率节点下载 1GB 文件，后台扣除 1GB 配额；在 2x 倍率节点下载 1GB 文件，后台会扣除 2GB 配额。如果日常混合使用不同倍率节点，可使用本站的“有效流量与混合倍率计算器”分段核算。',
+  },
+  {
+    question: '为什么高速和稳定分类榜没有给 12 家品牌排 1 到 12 名？',
+    answer:
+      '速度与晚高峰稳定性必须建立在同环境、多时段连续监测证据之上。目前本站尚未完成 12 家品牌同环境横向实测，因此拒绝生成虚假性能评分或无依据排名。',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  canonical={seo.canonical}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '常见问题', url: '/faq/' },
+  ]}
+  schemas={[faqSchema]}
+  updatedDate={LAST_VERIFIED_DATE}
+>
+  <section class="glass-panel page-intro">
+    <span class="badge badge-primary">AEO 直接问答 · 共 {faqs.length} 条核验问答</span>
+    <h1>{seo.h1}</h1>
+    <p>
+      本页针对榜单口径、边缘节点主推披露、年付流量刷新、倍率扣减与入口安全等高频问题提供直接、可核验的解答。
+    </p>
+  </section>
+
+  <FAQSection items={faqs} />
+</BaseLayout>
+
+<style>
+  .page-intro {
+    margin-bottom: 1.5rem;
+  }
+  .page-intro h1 {
+    margin-top: 0.65rem;
+  }
+</style>

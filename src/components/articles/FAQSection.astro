@@ -1,0 +1,80 @@
+---
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  items: FaqItem[];
+  heading?: string;
+}
+
+const { items, heading = '常见问题（FAQ）' } = Astro.props;
+---
+
+<section class="faq-section" aria-label={heading}>
+  <div class="faq-list">
+    {items.map((item, idx) => (
+      <details class="faq-item glass-panel" open={idx === 0}>
+        <summary class="faq-q">
+          <span>{item.question}</span>
+        </summary>
+        <div class="faq-a">
+          <p>{item.answer}</p>
+        </div>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .faq-item {
+    padding: 0.95rem 1.2rem;
+  }
+
+  .faq-q {
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .faq-q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-q::after {
+    content: "+";
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    color: var(--primary);
+    flex-shrink: 0;
+  }
+
+  .faq-item[open] .faq-q::after {
+    content: "−";
+  }
+
+  .faq-a {
+    margin-top: 0.7rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--glass-border);
+  }
+
+  .faq-a p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+</style>

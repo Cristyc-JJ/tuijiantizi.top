@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SEO_PAGES, LAST_VERIFIED_DATE } from '@/data/seo-keywords';
+
+const seo = SEO_PAGES['/articles/'];
+const allArticles = await getCollection('articles');
+
+function countCjkAndChars(text: string): number {
+  return text.replace(/\s+/g, '').length;
+}
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  canonical={seo.canonical}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '原创文章中心', url: '/articles/' },
+  ]}
+  updatedDate={LAST_VERIFIED_DATE}
+>
+  <section class="glass-panel page-intro">
+    <span class="badge badge-primary">深度原创长文 · 已发布 {allArticles.length} 篇</span>
+    <h1>{seo.h1}</h1>
+    <p>
+      推荐梯子榜所有正式深度文章均坚持独立结构（决策型、价格计算型、技术分析型、操作步骤型），不套用模板，不编造第一人称体验。同时设有 <a href="/brands/">12 家品牌独立档案页</a> 避免与长文产生自我竞争。
+    </p>
+  </section>
+
+  <div class="articles-list">
+    {allArticles.map((entry) => {
+      const chars = countCjkAndChars(entry.body || '');
+      return (
+        <article class="glass-panel article-card" data-glass-tilt="true">
+          <div class="ac-meta">
+            <span class="badge badge-primary">{entry.data.category}</span>
+            <span class="badge badge-silver">{entry.data.structureType}</span>
+            <span class="badge tabular-nums">更新：{entry.data.updatedDate}</span>
+            <span class="badge tabular-nums">正文：{chars.toLocaleString()} 字</span>
+          </div>
+          <h2><a href={`/articles/${entry.slug}/`}>{entry.data.h1}</a></h2>
+          <p>{entry.data.description}</p>
+          <a href={`/articles/${entry.slug}/`} class="btn btn-glass btn-sm">阅读全文</a>
+        </article>
+      );
+    })}
+  </div>
+</BaseLayout>
+
+<style>
+  .page-intro {
+    margin-bottom: 1.5rem;
+  }
+  .page-intro h1 {
+    margin-top: 0.65rem;
+  }
+  .articles-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .ac-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.65rem;
+  }
+  .article-card h2 {
+    border: 0;
+    padding: 0;
+    margin-bottom: 0.45rem;
+    font-size: 1.2rem;
+  }
+  .article-card h2 a {
+    color: var(--text-primary);
+  }
+  .article-card h2 a:hover {
+    color: var(--primary);
+  }
+</style>

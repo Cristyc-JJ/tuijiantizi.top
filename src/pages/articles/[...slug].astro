@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+import { SITE_URL } from '@/data/seo-keywords';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('articles');
+  return entries.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await entry.render();
+const charCount = (entry.body || '').replace(/\s+/g, '').length;
+const canonical = `${SITE_URL}/articles/${entry.slug}/`;
+---
+
+<ArticleLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  h1={entry.data.h1}
+  category={entry.data.category}
+  updatedDate={entry.data.updatedDate}
+  charCount={charCount}
+  headings={headings}
+  canonical={canonical}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '原创文章中心', url: '/articles/' },
+    { name: entry.data.h1, url: `/articles/${entry.slug}/` },
+  ]}
+>
+  <Content />
+</ArticleLayout>

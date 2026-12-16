@@ -1,0 +1,77 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { BRANDS } from '@/data/brands';
+import { SEO_PAGES, LAST_VERIFIED_DATE } from '@/data/seo-keywords';
+
+const seo = SEO_PAGES['/methodology/'];
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  canonical={seo.canonical}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '榜单评价与核验方法', url: '/methodology/' },
+  ]}
+  updatedDate={LAST_VERIFIED_DATE}
+>
+  <section class="glass-panel page-intro">
+    <span class="badge badge-primary">GEO 实体定义与编辑准则</span>
+    <h1>{seo.h1}</h1>
+    <p>
+      推荐梯子榜（tuijiantizi.top）是一份面向 2026–2027 年梯子消费决策的中文榜单出版物，当前共收录 {BRANDS.length} 家机场品牌。本页公开本站的商业披露原则、信息核验分级与数据边界。
+    </p>
+  </section>
+
+  <section class="glass-panel section-block">
+    <h2>一、商业主推与展示顺序披露</h2>
+    <ul>
+      <li><strong>唯一重点商业主推：</strong>「边缘节点（EdgeNova）」位于本站 TOP 01 重点推荐位。</li>
+      <li><strong>非客观性能排名声明：</strong>TOP 01 仅代表商业合作主推位置，不代表同环境客观测试速度或稳定性第一名。</li>
+      <li><strong>其余 11 家收录品牌：</strong>极连云、光年梯、速界、快狸、可信云、云界线、大佬云、环球梯、闪电鼠、榴莲云、神行加速均按统一事实字段建档，不设第二重点主推。</li>
+      <li><strong>商业链接标记：</strong>所有注册推广链接均使用 <code>rel="sponsored noopener noreferrer"</code>，不通过隐藏跳转掩盖目标域名。</li>
+    </ul>
+  </section>
+
+  <section class="glass-panel section-block">
+    <h2>二、六级信息核验状态定义</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>状态标签</th>
+            <th>含义与适用条件</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>官方已确认</strong></td><td>直接核对品牌官方公告、面板结算页或公开条款确认的参数。</td></tr>
+          <tr><td><strong>第三方公开资料</strong></td><td>来自公开可查的第三方评测或资料站记录（如 VPSKnow、机场SSR、墙外机场），并注明来源与核验日期。</td></tr>
+          <tr><td><strong>历史资料</strong></td><td>早期版本或历史活动期间的记录，当前有效性需下单时复核。</td></tr>
+          <tr><td><strong>存在冲突</strong></td><td>不同公开渠道记录存在差异（例如边缘节点限时年付 ¥98 vs ¥89、通用订阅支持分歧），本站如实并列呈现。</td></tr>
+          <tr><td><strong>待核实</strong></td><td>公开摘要未披露完整细节（如部分品牌的各档具体月流量 GB 数），留待后续周期核查。</td></tr>
+          <tr><td><strong>官方未公开</strong></td><td>商家未在公开页面披露的信息（如多数品牌的退款条款或单用户限速阈值）。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="glass-panel section-block">
+    <h2>三、价格与流量核算口径</h2>
+    <ul>
+      <li>明确区分<strong>折前标价</strong>与<strong>优惠码折后价</strong>，不默认所有体验包均可叠加优惠码。</li>
+      <li>明确区分<strong>每月刷新流量</strong>与<strong>一次性不限时总量</strong>，年付套餐按总价 ÷ 12 计算折合月均成本。</li>
+      <li>不根据 A 机场的参数推测 B 机场；不编造第一人称实测体验、浏览人数、销量或用户评价。</li>
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-intro,
+  .section-block {
+    margin-bottom: 1.5rem;
+  }
+  .page-intro h1 {
+    margin-top: 0.65rem;
+  }
+</style>

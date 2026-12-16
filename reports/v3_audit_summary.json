@@ -1,0 +1,18 @@
+{
+  "total_html_pages": 45,
+  "indexable_pages": 43,
+  "formal_articles": 14,
+  "total_article_chars_non_ws": 141677,
+  "min_article_chars_non_ws": 1137,
+  "articles_10k_count": 6,
+  "sitemap_urls": 44,
+  "broken_links": 0,
+  "broken_imgs": 0,
+  "orphans": [],
+  "dup_titles": 0,
+  "h1_issues": [],
+  "canon_issues": [],
+  "noindex_issues": [],
+  "ai_cliche_hits": 0,
+  "max_article_5gram_jaccard": 0.0646
+}

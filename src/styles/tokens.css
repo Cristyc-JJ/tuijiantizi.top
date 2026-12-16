@@ -1,0 +1,59 @@
+:root {
+  /* V2.2 Smoked Titanium Middle-Ground & 4D Specular Glass Palette */
+  --page-bg: #232934;
+  --surface: rgba(44, 52, 66, 0.78);
+  --glass-surface: rgba(54, 63, 80, 0.72);
+  --glass-surface-strong: rgba(62, 73, 92, 0.86);
+  --glass-surface-soft: rgba(40, 47, 60, 0.68);
+  --glass-border: rgba(226, 232, 240, 0.22);
+  --glass-border-strong: rgba(248, 250, 252, 0.38);
+  --glass-specular: rgba(255, 255, 255, 0.48);
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --muted: #94A3B8;
+  --metal-silver: #E2E8F0;
+
+  --primary: #FF6B38;
+  --primary-hover: #FF8357;
+  --primary-soft: rgba(255, 107, 56, 0.16);
+  --primary-border: rgba(255, 107, 56, 0.52);
+
+  /* Functional Status Colors */
+  --success: #34D399;
+  --success-soft: rgba(52, 211, 153, 0.14);
+  --warning: #FBBF24;
+  --warning-soft: rgba(251, 191, 36, 0.14);
+  --warning-border: rgba(251, 191, 36, 0.4);
+  --danger: #F87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+
+  /* Typography */
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  /* Layout */
+  --header-height: 64px;
+  --sidebar-width: 272px;
+  --toc-width: 240px;
+  --content-max-width: 1160px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+
+  /* 3D Titanium Glass Depth */
+  --shadow-glass:
+    0 20px 44px -14px rgba(10, 14, 22, 0.52),
+    0 4px 12px rgba(10, 14, 22, 0.28),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.45);
+
+  --shadow-glass-featured:
+    0 26px 56px -12px rgba(10, 14, 22, 0.62),
+    0 0 38px -8px rgba(255, 107, 56, 0.28),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(255, 107, 56, 0.32);
+}

@@ -1,0 +1,262 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PlanTable from '@/components/brand/PlanTable.astro';
+import FAQSection from '@/components/articles/FAQSection.astro';
+import Icon from '@/components/common/Icon.astro';
+import { BRANDS } from '@/data/brands';
+import { PLANS } from '@/data/plans';
+import { UPDATE_TIMELINE } from '@/data/evidence';
+import { SITE_URL } from '@/data/seo-keywords';
+
+export function getStaticPaths() {
+  return BRANDS.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+const { brand } = Astro.props;
+const brandPlans = PLANS.filter((p) => p.brandSlug === brand.slug);
+const brandEvents = UPDATE_TIMELINE.filter((e) => e.brandSlug === brand.slug || e.brandSlug === 'all');
+const title = `${brand.name}（${brand.englishName}）深度档案与套餐评测（2026–2027）｜推荐梯子榜`;
+const description = `${brand.name}（${brand.englishName}）完整档案：月付参考 ${brand.monthlyPriceDisplay}，${brand.routeType}，支持协议 ${brand.protocols.join('/')}，含独立来源核验与购买前风险提示。`;
+const canonical = `${SITE_URL}/brands/${brand.slug}/`;
+
+const brandFaqs = [
+  {
+    question: `${brand.name} 支持哪些客户端与设备并发？`,
+    answer: `通用订阅状态：${brand.universalSubSupport.status}（${brand.universalSubSupport.note}）。参考客户端：${brand.universalSubSupport.clients.join('、')}。设备并发：${brand.deviceConcurrency}。`,
+  },
+  {
+    question: `${brand.name} 购买前有哪些优惠与退款规则需要注意？`,
+    answer: `参考优惠码：${brand.promoCode}（${brand.promoNote}）。退款规则：${brand.refundPolicy}。首次购买建议先选短周期月付实测。`,
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogType="article"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '机场品牌库', url: '/brands/' },
+    { name: brand.name, url: `/brands/${brand.slug}/` },
+  ]}
+  updatedDate={brand.lastVerifiedDate}
+>
+  <!-- 1. 立体品牌 Logo 与名称简介 -->
+  <section class:list={['glass-panel brand-hero', { 'glass-panel-featured liquid-sheen-bar': brand.isFeatured }]}>
+    <div class="bh-top">
+      <div class="bh-badges">
+        <span class="badge badge-primary">收录编号 {String(brand.rank).padStart(2, '0')}</span>
+        {brand.isFeatured && <span class="badge badge-primary">唯一重点商业推荐</span>}
+        <span class="badge badge-warning">核验状态：{brand.overallStatus}</span>
+        <span class="badge badge-silver tabular-nums">最近核验：{brand.lastVerifiedDate}</span>
+      </div>
+      <a href={brand.registerUrl} target="_blank" rel="sponsored noopener noreferrer" class="btn btn-primary">
+        <span>前往 {brand.name} 注册</span>
+        <Icon name="external" size={15} />
+      </a>
+    </div>
+
+    <div class="bh-identity">
+      <div class="bh-logo-pedestal">
+        <img src={brand.logoPath} alt={`${brand.name} 标识`} width="68" height="68" />
+      </div>
+      <div>
+        <h1>{brand.name}（{brand.englishName}）品牌档案与深度分析</h1>
+        <p class="bh-pos">{brand.positioning}</p>
+      </div>
+    </div>
+
+    <p class="bh-summary">{brand.summary}</p>
+    <p class="logo-note">标识说明：{brand.logoNature}</p>
+
+    {brand.registerUrlProtocolNote && (
+      <div class="protocol-warn">
+        <Icon name="alert" size={16} />
+        <span><strong>安全跳转提醒：</strong>{brand.registerUrlProtocolNote}</span>
+      </div>
+    )}
+  </section>
+
+  <!-- 2–4. 核心套餐与价格矩阵 -->
+  <section class="section-block">
+    <h2>一、核心套餐与价格矩阵</h2>
+    {brandPlans.length > 0 ? (
+      <PlanTable plans={brandPlans} showBrandColumn={false} />
+    ) : (
+      <div class="glass-panel">公开摘要暂未披露细分档位流量，月付参考：{brand.monthlyPriceDisplay}，请以官网实时结算面板为准。</div>
+    )}
+  </section>
+
+  <!-- 5–9. 流量倍率、线路、节点地区、协议与客户端设备 -->
+  <section class="glass-panel section-block">
+    <h2>二、流量倍率、线路架构、协议与客户端核验</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tbody>
+          <tr><th>流量配额与刷新周期</th><td>{brand.trafficRangeDisplay}（{brand.trafficResetCycle}）</td></tr>
+          <tr><th>流量倍率与限速政策</th><td>{brand.multiplierDisplay} · {brand.speedLimitPolicy}</td></tr>
+          <tr><th>线路类型与节点规模</th><td>{brand.routeType} · {brand.nodeCountDisplay}</td></tr>
+          <tr><th>节点地区分布</th><td>{brand.nodeRegions}</td></tr>
+          <tr><th>支持协议</th><td>{brand.protocols.join('、')}</td></tr>
+          <tr><th>通用订阅支持</th><td><strong>{brand.universalSubSupport.status}：</strong>{brand.universalSubSupport.note}（{brand.universalSubSupport.clients.join('、')}）</td></tr>
+          <tr><th>专用客户端支持</th><td><strong>{brand.dedicatedClientSupport.status}：</strong>{brand.dedicatedClientSupport.note}</td></tr>
+          <tr><th>设备并发与支付</th><td>{brand.deviceConcurrency} · {brand.paymentMethods}</td></tr>
+          <tr><th>优惠码与退款政策</th><td>{brand.promoCode}（{brand.promoNote}）· 退款：{brand.refundPolicy}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 10–11. 优势与局限 + 完整品牌深度分析 -->
+  <section class="two-col section-block">
+    <div class="glass-panel">
+      <h3>三、核心优势与适用场景</h3>
+      <ul>
+        {brand.suitableScenarios.map((s) => <li>{s}</li>)}
+      </ul>
+    </div>
+    <div class="glass-panel warn-panel">
+      <h3>四、已知局限与购前核验边界</h3>
+      <ul>
+        {brand.knownLimitations.map((l) => <li>{l}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="glass-panel section-block">
+    <h2>五、品牌消费决策深度分析</h2>
+    <p>
+      {brand.name}（{brand.englishName}）当前在本站定位为「{brand.positioning}」。从付费门槛来看，其月付参考为 {brand.monthlyPriceDisplay}，年付参考为 {brand.annualPriceDisplay}。
+      对于关注性价比与流量透明度的用户，需结合「{brand.multiplierDisplay}」的倍率规则与「{brand.trafficResetCycle}」的重置口径进行核算；若所在城市宽带在晚高峰波动明显，建议先以最低月付档位实测常用地区节点与协议（{brand.protocols.join(' / ')}）稳定性后再决定是否长周期续费。
+    </p>
+  </section>
+
+  <!-- 12. 品牌 FAQ -->
+  <section class="section-block">
+    <h2>六、{brand.name} 常见问题（FAQ）</h2>
+    <FAQSection items={brandFaqs} />
+  </section>
+
+  <!-- 13–14. 资料来源与官方注册入口 -->
+  <section class="glass-panel section-block">
+    <h2>七、信息来源、复查排期与注册入口</h2>
+    <p>首次收录：{brand.firstIndexedDate} · 最近核验：{brand.lastVerifiedDate} · 计划复查：{brand.nextReviewDate}</p>
+    <ul>
+      {brand.sources.map((src) => (
+        <li>
+          <strong>[{src.verifiedDate} · {src.status}]</strong> {src.fact} — 来源：
+          <a href={src.sourceUrl} target="_blank" rel="nofollow noopener noreferrer">{src.sourceName}</a>
+        </li>
+      ))}
+    </ul>
+
+    <h3>关联更新记录</h3>
+    <ul>
+      {brandEvents.map((ev) => (
+        <li><strong class="tabular-nums">[{ev.date}]</strong> {ev.title} — {ev.verificationNote}</li>
+      ))}
+    </ul>
+
+    <div class="bottom-cta">
+      <a href={`/compare/?brands=edge-node,${brand.slug}`} class="btn btn-glass">加入多品牌对比台</a>
+      <a href={brand.registerUrl} target="_blank" rel="sponsored noopener noreferrer" class="btn btn-primary">
+        <span>前往 {brand.name} 官方注册</span>
+        <Icon name="external" size={15} />
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .brand-hero {
+    margin-bottom: 1.5rem;
+  }
+  .bh-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .bh-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .bh-identity {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.9rem;
+  }
+  .bh-logo-pedestal {
+    padding: 0.35rem;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--glass-border-strong);
+    flex-shrink: 0;
+  }
+  .bh-identity h1 {
+    margin-bottom: 0.2rem;
+  }
+  .bh-pos {
+    margin: 0;
+    font-weight: 600;
+    color: var(--primary-hover);
+  }
+  .bh-summary {
+    color: var(--text-primary);
+  }
+  .logo-note {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 0;
+  }
+  .protocol-warn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--warning-soft);
+    border: 1px solid var(--warning-border);
+    border-radius: var(--radius-md);
+    color: var(--warning);
+    font-size: 0.86rem;
+  }
+  .section-block {
+    margin-bottom: 1.5rem;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .warn-panel {
+    background: rgba(251, 191, 36, 0.05);
+    border-color: var(--warning-border);
+  }
+  .bottom-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--glass-border);
+  }
+  @media (max-width: 760px) {
+    .two-col {
+      grid-template-columns: 1fr;
+    }
+    .bh-identity {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

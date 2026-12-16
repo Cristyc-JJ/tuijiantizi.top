@@ -1,0 +1,81 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FeaturedBrand from '@/components/ranking/FeaturedBrand.astro';
+import RankingRow from '@/components/ranking/RankingRow.astro';
+import { BRANDS, FEATURED_BRAND } from '@/data/brands';
+import { SEO_PAGES, LAST_VERIFIED_DATE, SITE_URL } from '@/data/seo-keywords';
+
+const seo = SEO_PAGES['/rankings/'];
+const others = BRANDS.slice(1);
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: seo.h1,
+  numberOfItems: BRANDS.length,
+  itemListElement: BRANDS.map((b) => ({
+    '@type': 'ListItem',
+    position: b.rank,
+    name: `${b.name}（${b.englishName}）`,
+    url: `${SITE_URL}/brands/${b.slug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  canonical={seo.canonical}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '梯子推荐排行榜', url: '/rankings/' },
+  ]}
+  schemas={[itemListSchema]}
+  updatedDate={LAST_VERIFIED_DATE}
+>
+  <section class="glass-panel page-intro">
+    <div class="meta-line">
+      <span class="badge badge-primary">全站统一立体总榜</span>
+      <span class="badge badge-silver tabular-nums">收录品牌：{BRANDS.length} 家</span>
+      <span class="badge tabular-nums">核验日期：{LAST_VERIFIED_DATE}</span>
+    </div>
+    <h1>{seo.h1}</h1>
+    <p>
+      本页按本站统一收录顺序展示 12 家机场品牌。TOP 01「边缘节点」为本站唯一重点商业推荐品牌，其余 11 家采用立体横向排行榜呈现；展示编号属于本站收录与推荐顺序，无实测数据时不编造速度评分或稳定性评分。
+    </p>
+    <div class="cat-pills">
+      <a href="/recommendations/cheap/" class="btn btn-glass btn-sm">便宜梯子</a>
+      <a href="/recommendations/value/" class="btn btn-glass btn-sm">性价比梯子</a>
+      <a href="/recommendations/easy-to-use/" class="btn btn-glass btn-sm">好用梯子</a>
+      <a href="/recommendations/speed/" class="btn btn-glass btn-sm">高速梯子</a>
+      <a href="/recommendations/stable/" class="btn btn-glass btn-sm">稳定梯子</a>
+      <a href="/compare/" class="btn btn-primary btn-sm">多品牌横向对比</a>
+    </div>
+  </section>
+
+  <FeaturedBrand brand={FEATURED_BRAND} />
+
+  <div class="ranking-stack">
+    {others.map((brand) => (
+      <RankingRow brand={brand} />
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .page-intro {
+    margin-bottom: 1.5rem;
+  }
+  .meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.75rem;
+  }
+  .cat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+</style>

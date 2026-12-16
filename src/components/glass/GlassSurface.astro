@@ -1,0 +1,36 @@
+---
+interface Props {
+  as?: 'div' | 'section' | 'article';
+  featured?: boolean;
+  tilt?: boolean;
+  sheen?: boolean;
+  calm?: boolean;
+  class?: string;
+  id?: string;
+}
+
+const {
+  as: Tag = 'div',
+  featured = false,
+  tilt = true,
+  sheen = false,
+  calm = false,
+  class: className = '',
+  id,
+} = Astro.props;
+---
+
+<Tag
+  id={id}
+  class:list={[
+    calm ? 'glass-reading' : 'glass-panel',
+    {
+      'glass-panel-featured': featured,
+      'liquid-sheen-bar': sheen && !calm,
+    },
+    className,
+  ]}
+  data-glass-tilt={tilt && !calm ? 'true' : undefined}
+>
+  <slot />
+</Tag>

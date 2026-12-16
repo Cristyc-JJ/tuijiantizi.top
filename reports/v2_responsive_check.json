@@ -1,0 +1,500 @@
+[
+  {
+    "width": 320,
+    "route": "/",
+    "innerWidth": 320,
+    "scrollWidth": 320,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 320,
+    "route": "/rankings/",
+    "innerWidth": 320,
+    "scrollWidth": 320,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 320,
+    "route": "/brands/edge-node/",
+    "innerWidth": 320,
+    "scrollWidth": 320,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 320,
+    "route": "/compare/",
+    "innerWidth": 320,
+    "scrollWidth": 320,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 320,
+    "route": "/articles/tizi-tuijian-buying-guide/",
+    "innerWidth": 320,
+    "scrollWidth": 320,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 320,
+    "route": "MOBILE_DRAWER",
+    "openState": "false",
+    "closeState": "true"
+  },
+  {
+    "width": 360,
+    "route": "/",
+    "innerWidth": 360,
+    "scrollWidth": 360,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 360,
+    "route": "/rankings/",
+    "innerWidth": 360,
+    "scrollWidth": 360,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 360,
+    "route": "/brands/edge-node/",
+    "innerWidth": 360,
+    "scrollWidth": 360,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 360,
+    "route": "/compare/",
+    "innerWidth": 360,
+    "scrollWidth": 360,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 360,
+    "route": "/articles/tizi-tuijian-buying-guide/",
+    "innerWidth": 360,
+    "scrollWidth": 360,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 360,
+    "route": "MOBILE_DRAWER",
+    "openState": "false",
+    "closeState": "true"
+  },
+  {
+    "width": 375,
+    "route": "/",
+    "innerWidth": 375,
+    "scrollWidth": 375,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 375,
+    "route": "/rankings/",
+    "innerWidth": 375,
+    "scrollWidth": 375,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 375,
+    "route": "/brands/edge-node/",
+    "innerWidth": 375,
+    "scrollWidth": 375,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 375,
+    "route": "/compare/",
+    "innerWidth": 375,
+    "scrollWidth": 375,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 375,
+    "route": "/articles/tizi-tuijian-buying-guide/",
+    "innerWidth": 375,
+    "scrollWidth": 375,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 375,
+    "route": "MOBILE_DRAWER",
+    "openState": "false",
+    "closeState": "true"
+  },
+  {
+    "width": 390,
+    "route": "/",
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 390,
+    "route": "/rankings/",
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 390,
+    "route": "/brands/edge-node/",
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 390,
+    "route": "/compare/",
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 390,
+    "route": "/articles/tizi-tuijian-buying-guide/",
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 390,
+    "route": "MOBILE_DRAWER",
+    "openState": "false",
+    "closeState": "true"
+  },
+  {
+    "width": 414,
+    "route": "/",
+    "innerWidth": 414,
+    "scrollWidth": 414,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 414,
+    "route": "/rankings/",
+    "innerWidth": 414,
+    "scrollWidth": 414,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 414,
+    "route": "/brands/edge-node/",
+    "innerWidth": 414,
+    "scrollWidth": 414,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 414,
+    "route": "/compare/",
+    "innerWidth": 414,
+    "scrollWidth": 414,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 414,
+    "route": "/articles/tizi-tuijian-buying-guide/",
+    "innerWidth": 414,
+    "scrollWidth": 414,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 414,
+    "route": "MOBILE_DRAWER",
+    "openState": "false",
+    "closeState": "true"
+  },
+  {
+    "width": 430,
+    "route": "/",
+    "innerWidth": 430,
+    "scrollWidth": 430,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 430,
+    "route": "/rankings/",
+    "innerWidth": 430,
+    "scrollWidth": 430,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 430,
+    "route": "/brands/edge-node/",
+    "innerWidth": 430,
+    "scrollWidth": 430,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 430,
+    "route": "/compare/",
+    "innerWidth": 430,
+    "scrollWidth": 430,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 430,
+    "route": "/articles/tizi-tuijian-buying-guide/",
+    "innerWidth": 430,
+    "scrollWidth": 430,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 430,
+    "route": "MOBILE_DRAWER",
+    "openState": "false",
+    "closeState": "true"
+  },
+  {
+    "width": 768,
+    "route": "/",
+    "innerWidth": 768,
+    "scrollWidth": 768,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 768,
+    "route": "/rankings/",
+    "innerWidth": 768,
+    "scrollWidth": 768,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 768,
+    "route": "/brands/edge-node/",
+    "innerWidth": 768,
+    "scrollWidth": 768,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 768,
+    "route": "/compare/",
+    "innerWidth": 768,
+    "scrollWidth": 768,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 768,
+    "route": "/articles/tizi-tuijian-buying-guide/",
+    "innerWidth": 768,
+    "scrollWidth": 768,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 768,
+    "route": "MOBILE_DRAWER",
+    "openState": "false",
+    "closeState": "true"
+  },
+  {
+    "width": 1024,
+    "route": "/",
+    "innerWidth": 1024,
+    "scrollWidth": 1024,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 1024,
+    "route": "/rankings/",
+    "innerWidth": 1024,
+    "scrollWidth": 1024,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 1024,
+    "route": "/brands/edge-node/",
+    "innerWidth": 1024,
+    "scrollWidth": 1024,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 1024,
+    "route": "/compare/",
+    "innerWidth": 1024,
+    "scrollWidth": 1024,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 1024,
+    "route": "/articles/tizi-tuijian-buying-guide/",
+    "innerWidth": 1024,
+    "scrollWidth": 1024,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 1440,
+    "route": "/",
+    "innerWidth": 1440,
+    "scrollWidth": 1440,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 1440,
+    "route": "/rankings/",
+    "innerWidth": 1440,
+    "scrollWidth": 1440,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 1440,
+    "route": "/brands/edge-node/",
+    "innerWidth": 1440,
+    "scrollWidth": 1440,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 1440,
+    "route": "/compare/",
+    "innerWidth": 1440,
+    "scrollWidth": 1440,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 1440,
+    "route": "/articles/tizi-tuijian-buying-guide/",
+    "innerWidth": 1440,
+    "scrollWidth": 1440,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 1920,
+    "route": "/",
+    "innerWidth": 1920,
+    "scrollWidth": 1920,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 1920,
+    "route": "/rankings/",
+    "innerWidth": 1920,
+    "scrollWidth": 1920,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 1920,
+    "route": "/brands/edge-node/",
+    "innerWidth": 1920,
+    "scrollWidth": 1920,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 1920,
+    "route": "/compare/",
+    "innerWidth": 1920,
+    "scrollWidth": 1920,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 1920,
+    "route": "/articles/tizi-tuijian-buying-guide/",
+    "innerWidth": 1920,
+    "scrollWidth": 1920,
+    "overflow": false,
+    "hasH1": true,
+    "brokenImgs": 0
+  },
+  {
+    "width": 1440,
+    "route": "TOOLS_CHECK",
+    "compareHasEdgeNova": true,
+    "budgetHasMatch": true
+  }
+]

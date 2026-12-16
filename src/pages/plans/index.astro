@@ -1,0 +1,74 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PlanTable from '@/components/brand/PlanTable.astro';
+import DecisionTools from '@/components/tools/DecisionTools.astro';
+import { PLANS } from '@/data/plans';
+import { SEO_PAGES, LAST_VERIFIED_DATE } from '@/data/seo-keywords';
+
+const seo = SEO_PAGES['/plans/'];
+const monthlyPlans = PLANS.filter((p) => p.cycle === '月付' || p.cycle === '体验月付');
+const annualPlans = PLANS.filter((p) => p.cycle === '年付');
+const onetimePlans = PLANS.filter((p) => p.cycle === '一次性不限时');
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  canonical={seo.canonical}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '梯子套餐价格总表', url: '/plans/' },
+  ]}
+  updatedDate={LAST_VERIFIED_DATE}
+>
+  <section class="glass-panel page-intro">
+    <span class="badge badge-primary">共收录 {PLANS.length} 项套餐记录</span>
+    <h1>{seo.h1}</h1>
+    <p>
+      本页汇总 12 家品牌已核验的体验月付、常规月付、年付及一次性不限时流量套餐，严格区分折前标价与参考优惠码折后价、每月刷新流量与一次性总量。
+    </p>
+    <div class="anchor-pills">
+      <a href="#monthly" class="btn btn-glass btn-sm">月付套餐（{monthlyPlans.length}）</a>
+      <a href="#annual" class="btn btn-glass btn-sm">年付套餐（{annualPlans.length}）</a>
+      <a href="#onetime" class="btn btn-glass btn-sm">一次性流量（{onetimePlans.length}）</a>
+    </div>
+  </section>
+
+  <section class="section-block" id="monthly">
+    <h2>月付及体验套餐</h2>
+    <PlanTable plans={monthlyPlans} />
+  </section>
+
+  <section class="section-block" id="annual">
+    <h2>年付套餐（每月周期刷新）</h2>
+    <PlanTable plans={annualPlans} />
+  </section>
+
+  <section class="section-block" id="onetime">
+    <h2>一次性不限时流量套餐</h2>
+    <PlanTable plans={onetimePlans} />
+  </section>
+
+  <section class="section-block">
+    <h2>按预算与周期筛选计算</h2>
+    <DecisionTools />
+  </section>
+</BaseLayout>
+
+<style>
+  .page-intro {
+    margin-bottom: 1.5rem;
+  }
+  .page-intro h1 {
+    margin-top: 0.65rem;
+  }
+  .anchor-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .section-block {
+    margin-bottom: 2rem;
+  }
+</style>

@@ -1,0 +1,81 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PlanTable from '@/components/brand/PlanTable.astro';
+import { BRANDS } from '@/data/brands';
+import { PLANS } from '@/data/plans';
+import { UPDATE_TIMELINE } from '@/data/evidence';
+import { SEO_PAGES, LAST_VERIFIED_DATE } from '@/data/seo-keywords';
+
+const seo = SEO_PAGES['/2026/'];
+const annualPlans = PLANS.filter((p) => p.cycle === '年付' || p.cycle === '一次性不限时');
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  canonical={seo.canonical}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '2026梯子推荐', url: '/2026/' },
+  ]}
+  updatedDate={LAST_VERIFIED_DATE}
+>
+  <section class="glass-panel page-intro">
+    <span class="badge badge-primary">2026 年度核验档案</span>
+    <h1>{seo.h1}</h1>
+    <p>
+      本页聚焦 2026 年度（截至 {LAST_VERIFIED_DATE}）已记录的 12 家品牌套餐价格、第三方样本与异常观察留痕，区别于首页总览，重点回答“2026 年已知价格与风险变化有哪些”。
+    </p>
+  </section>
+
+  <section class="section-block">
+    <h2>2026 年付及一次性不限时代表套餐</h2>
+    <PlanTable plans={annualPlans} />
+  </section>
+
+  <section class="section-block">
+    <h2>2026 年度关键资料变更与观察记录</h2>
+    <div class="glass-panel">
+      <ul class="timeline-list">
+        {UPDATE_TIMELINE.map((ev) => (
+          <li>
+            <strong class="tabular-nums">[{ev.date}] {ev.brandName}</strong>（{ev.eventType}）：{ev.summary}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-block glass-panel">
+    <h3>下一步延伸阅读</h3>
+    <p>
+      若您计划在跨年阶段续费或新购长周期套餐，请继续查看 <a href="/2027/">2027 梯子推荐跨年选型指南</a> 或前往 <a href="/compare/">套餐对比与预算计算器</a>。
+    </p>
+    <p class="small-note">当前收录品牌：{BRANDS.length} 家 · 资料核验截至 {LAST_VERIFIED_DATE}</p>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-intro {
+    margin-bottom: 1.5rem;
+  }
+  .page-intro h1 {
+    margin-top: 0.65rem;
+  }
+  .section-block {
+    margin-bottom: 2rem;
+  }
+  .timeline-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    font-size: 0.9rem;
+  }
+  .timeline-list li {
+    margin-bottom: 0.65rem;
+  }
+  .small-note {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin: 0;
+  }
+</style>

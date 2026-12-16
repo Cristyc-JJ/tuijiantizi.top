@@ -1,0 +1,46 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CompareMatrix from '@/components/compare/CompareMatrix.astro';
+import DecisionTools from '@/components/tools/DecisionTools.astro';
+import { SEO_PAGES, LAST_VERIFIED_DATE } from '@/data/seo-keywords';
+
+const seo = SEO_PAGES['/compare/'];
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  canonical={seo.canonical}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '套餐对比与工具', url: '/compare/' },
+  ]}
+  updatedDate={LAST_VERIFIED_DATE}
+>
+  <section class="glass-panel page-intro">
+    <span class="badge badge-primary">4D 交互式消费决策工具台</span>
+    <h1>{seo.h1}</h1>
+    <p>
+      本页提供立体玻璃多品牌横向对比矩阵、梯子预算计算器、有效流量与混合倍率计算器、年付成本换算器与套餐多条件筛选器，全部基于站点统一数据库实时运算。
+    </p>
+  </section>
+
+  <div class="stack">
+    <CompareMatrix />
+    <DecisionTools />
+  </div>
+</BaseLayout>
+
+<style>
+  .page-intro {
+    margin-bottom: 1.5rem;
+  }
+  .page-intro h1 {
+    margin-top: 0.65rem;
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+</style>

@@ -1,0 +1,154 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/common/Icon.astro';
+import { BRANDS } from '@/data/brands';
+import { SEO_PAGES, LAST_VERIFIED_DATE } from '@/data/seo-keywords';
+
+const seo = SEO_PAGES['/brands/'];
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  canonical={seo.canonical}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '机场品牌库', url: '/brands/' },
+  ]}
+  updatedDate={LAST_VERIFIED_DATE}
+>
+  <section class="glass-panel page-intro">
+    <span class="badge badge-primary">12 家收录品牌档案库</span>
+    <h1>{seo.h1}</h1>
+    <p>
+      本目录集中收录 12 家机场品牌的中文名称、英文标识、月付参考价、线路架构、客户端支持与核验状态。点击任意品牌可查看 14 项标准维度、独立来源与购买前风险边界。
+    </p>
+  </section>
+
+  <div class="brands-grid">
+    {BRANDS.map((b) => (
+      <article class:list={['glass-panel brand-card', { 'glass-panel-featured': b.isFeatured }]} data-glass-tilt="true">
+        <div class="bc-head">
+          <div class="bc-id">
+            <span class:list={['rank-numeral bc-num', { 'rank-numeral-orange': b.isFeatured }]}>
+              {String(b.rank).padStart(2, '0')}
+            </span>
+            <img src={b.logoPath} alt={b.name} width="42" height="42" />
+            <div>
+              <h2><a href={`/brands/${b.slug}/`}>{b.name}</a></h2>
+              <span class="bc-en">{b.englishName}</span>
+            </div>
+          </div>
+          <span class:list={['badge', b.isFeatured ? 'badge-primary' : b.overallStatus === '待核实' ? 'badge-warning' : 'badge-silver']}>
+            {b.isFeatured ? '重点主推' : b.overallStatus}
+          </span>
+        </div>
+
+        <p class="bc-summary">{b.summary}</p>
+
+        <dl class="bc-dl">
+          <div>
+            <dt>月付参考</dt>
+            <dd class="tabular-nums">{b.monthlyPriceDisplay}</dd>
+          </div>
+          <div>
+            <dt>线路架构</dt>
+            <dd>{b.routeType}</dd>
+          </div>
+          <div>
+            <dt>参考优惠码</dt>
+            <dd>{b.promoCode}</dd>
+          </div>
+          <div>
+            <dt>最近核验</dt>
+            <dd class="tabular-nums">{b.lastVerifiedDate}</dd>
+          </div>
+        </dl>
+
+        <div class="bc-actions">
+          <a href={`/brands/${b.slug}/`} class="btn btn-glass btn-sm">完整档案</a>
+          <a href={b.registerUrl} target="_blank" rel="sponsored noopener noreferrer" class="btn btn-primary btn-sm">
+            <span>前往注册</span>
+            <Icon name="external" size={13} />
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .page-intro {
+    margin-bottom: 1.5rem;
+  }
+  .page-intro h1 {
+    margin-top: 0.65rem;
+  }
+  .brands-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .bc-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .bc-id {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .bc-num {
+    font-size: 1.4rem;
+  }
+  .bc-id h2 {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    font-size: 1.1rem;
+  }
+  .bc-id h2 a {
+    color: var(--text-primary);
+  }
+  .bc-en {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+  .bc-summary {
+    font-size: 0.85rem;
+    margin-bottom: 0.9rem;
+  }
+  .bc-dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 0.75rem;
+    margin: 0 0 1rem;
+    padding: 0.75rem;
+    background: rgba(26, 32, 42, 0.58);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    font-size: 0.8rem;
+  }
+  .bc-dl dt {
+    color: var(--muted);
+    font-size: 0.72rem;
+  }
+  .bc-dl dd {
+    margin: 0;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .bc-actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+  @media (max-width: 820px) {
+    .brands-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

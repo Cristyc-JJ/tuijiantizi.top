@@ -1,0 +1,98 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { BRANDS } from '@/data/brands';
+import { SEO_PAGES, LAST_VERIFIED_DATE } from '@/data/seo-keywords';
+
+const seo = SEO_PAGES['/2027/'];
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  canonical={seo.canonical}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '2027梯子推荐', url: '/2027/' },
+  ]}
+  updatedDate={LAST_VERIFIED_DATE}
+>
+  <section class="glass-panel page-intro">
+    <div class="meta-line">
+      <span class="badge badge-primary">面向 2027 年的选型指南</span>
+      <span class="badge badge-warning">资料依据截至 {LAST_VERIFIED_DATE} · 不伪造未来实测</span>
+    </div>
+    <h1>{seo.h1}</h1>
+    <p>
+      本页发布于 2026 年 12 月，定位为<strong>面向 2027 年的梯子选择指南</strong>与跨年复查计划。所有品牌价格与架构参考均基于截至 {LAST_VERIFIED_DATE} 已核验的公开资料，绝不伪造 2027 年的未来测速、价格或发布日期。
+    </p>
+  </section>
+
+  <section class="glass-panel section-block">
+    <h2>一、2027 年跨年选型的三项核心原则</h2>
+    <ol>
+      <li>
+        <strong>先短周期月付，后评估长周期：</strong> 跨年期间促销与限时年付活动较多，但任何新购均应先以 ¥15–¥25 档位月付验证本地宽带、晚高峰与客户端兼容。
+      </li>
+      <li>
+        <strong>优先核对现代协议支持：</strong> 2027 年客户端生态将继续向 Mihomo（Clash Meta）与 sing-box 内核集中，支持 VLESS、Trojan 或 Hysteria 2 的品牌（如光年梯、可信云等）在协议兼容性上更具余地。
+      </li>
+      <li>
+        <strong>保留至少一条备用方案：</strong> 即使主用 IPLC/IEPL 专线（如边缘节点、极连云等），也建议了解 1–2 家低门槛月付备选，避免单一线路波动影响工作。
+      </li>
+    </ol>
+  </section>
+
+  <section class="glass-panel section-block">
+    <h2>二、2027 年第一季度资料复查计划</h2>
+    <p>推荐梯子榜按 7 天与 30 天双周期执行品牌复查，以下事项将在 2027 年初按实际复查结果更新核验日期：</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>复查对象</th>
+            <th>当前待核验事项</th>
+            <th>计划复查窗口</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="/brands/edge-node/">边缘节点（EdgeNova）</a></td>
+            <td>核查 2026-12-15 单源异常反馈后续状态、通用订阅支持情况与限时年付价格口径</td>
+            <td class="tabular-nums">2026-12-22 起（7 日窗口）</td>
+          </tr>
+          <tr>
+            <td><a href="/brands/liulianyun/">榴莲云</a></td>
+            <td>核验 HTTP 注册入口是否上线安全 HTTPS 跳转</td>
+            <td class="tabular-nums">2026-12-23 起（7 日窗口）</td>
+          </tr>
+          <tr>
+            <td>云界线 / 大佬云 / 环球梯 / 闪电鼠 / 神行加速</td>
+            <td>补全官网面板内各档位具体月度流量 GB 数与节点倍率规则</td>
+            <td class="tabular-nums">2027-01-05 起（30 日窗口）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="glass-panel section-block">
+    <p style="margin: 0;">
+      查看完整 12 家品牌当前档案：<a href="/brands/">12 家机场品牌库</a> · 返回 <a href="/2026/">2026 年度资料汇总</a> · 共收录 {BRANDS.length} 家品牌。
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-intro {
+    margin-bottom: 1.5rem;
+  }
+  .meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.75rem;
+  }
+  .section-block {
+    margin-bottom: 1.75rem;
+  }
+</style>

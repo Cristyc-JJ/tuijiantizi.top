@@ -1,0 +1,294 @@
+---
+import type { Brand } from '@/data/brands';
+import Icon from '@/components/common/Icon.astro';
+
+interface Props {
+  brand: Brand;
+}
+
+const { brand } = Astro.props;
+const num = String(brand.rank).padStart(2, '0');
+---
+
+<article class="ranking-row glass-panel" data-glass-tilt="true" id={`brand-${brand.slug}`}>
+  <div class="row-main">
+    <div class="row-identity">
+      <span class="rank-numeral row-num">{num}</span>
+      <div class="row-logo-pedestal">
+        <img
+          src={brand.logoPath}
+          alt={`${brand.name} 标识`}
+          width="46"
+          height="46"
+          class="row-logo"
+        />
+      </div>
+      <div class="row-title-block">
+        <div class="row-name-line">
+          <h3 class="row-name">
+            <a href={`/brands/${brand.slug}/`}>{brand.name}</a>
+          </h3>
+          <span class="row-en">{brand.englishName}</span>
+          <span class:list={['badge', brand.overallStatus === '待核实' ? 'badge-warning' : 'badge-silver']}>
+            {brand.overallStatus}
+          </span>
+        </div>
+        <p class="row-summary">{brand.summary}</p>
+      </div>
+    </div>
+
+    <div class="row-specs">
+      <div class="spec-item">
+        <span class="spec-k">套餐价格</span>
+        <span class="spec-v tabular-nums">{brand.monthlyPriceDisplay}</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-k">流量规格</span>
+        <span class="spec-v tabular-nums">{brand.trafficRangeDisplay}</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-k">线路资料</span>
+        <span class="spec-v">{brand.routeType}</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-k">倍率</span>
+        <span class="spec-v tabular-nums">{brand.multiplierDisplay}</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-k">客户端支持</span>
+        <span class="spec-v">{brand.universalSubSupport.clients.slice(0, 3).join(' / ')}</span>
+      </div>
+    </div>
+
+    <div class="row-actions">
+      <a href={`/brands/${brand.slug}/`} class="btn btn-glass btn-sm">查看详情</a>
+      <a href={`/compare/?brands=edge-node,${brand.slug}`} class="btn btn-glass btn-sm">添加对比</a>
+      <a
+        href={brand.registerUrl}
+        target="_blank"
+        rel="sponsored noopener noreferrer"
+        class="btn btn-primary btn-sm"
+      >
+        <span>前往注册</span>
+        <Icon name="external" size={13} />
+      </a>
+    </div>
+  </div>
+
+  {brand.registerUrlProtocolNote && (
+    <div class="protocol-alert">
+      <Icon name="alert" size={15} />
+      <span>{brand.registerUrlProtocolNote}</span>
+    </div>
+  )}
+
+  <details class="row-expand">
+    <summary class="row-expand-trigger">
+      <span>展开完整品牌资料与核验边界</span>
+      <Icon name="chevron-down" size={15} />
+    </summary>
+    <div class="row-expand-body">
+      <div class="expand-grid">
+        <div><strong>年付/周期说明：</strong>{brand.annualPriceDisplay}（{brand.trafficResetCycle}）</div>
+        <div><strong>支持协议：</strong>{brand.protocols.join('、')}</div>
+        <div><strong>设备并发：</strong>{brand.deviceConcurrency}</div>
+        <div><strong>参考优惠码：</strong>{brand.promoCode}（{brand.promoNote}）</div>
+        <div><strong>退款规则：</strong>{brand.refundPolicy}</div>
+        <div><strong>核验日期：</strong>{brand.lastVerifiedDate}（下次复查：{brand.nextReviewDate}）</div>
+      </div>
+    </div>
+  </details>
+</article>
+
+<style>
+  .ranking-row {
+    padding: 1.2rem 1.35rem;
+    margin-bottom: 0.95rem;
+  }
+
+  .ranking-row:hover {
+    border-color: var(--glass-border-strong);
+  }
+
+  .row-main {
+    display: grid;
+    grid-template-columns: minmax(260px, 1.35fr) minmax(300px, 1.55fr) auto;
+    gap: 1.15rem;
+    align-items: center;
+  }
+
+  .row-identity {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+
+  .row-num {
+    font-size: 1.65rem;
+    padding-top: 0.1rem;
+    flex-shrink: 0;
+  }
+
+  .row-logo-pedestal {
+    padding: 0.25rem;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid var(--glass-border);
+    flex-shrink: 0;
+  }
+
+  .row-logo {
+    border-radius: 8px;
+  }
+
+  .row-name-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.32rem;
+  }
+
+  .row-name {
+    margin: 0;
+    font-size: 1.08rem;
+  }
+
+  .row-name a {
+    color: var(--text-primary);
+  }
+
+  .row-name a:hover {
+    color: var(--primary);
+  }
+
+  .row-en {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .row-summary {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+
+  .row-specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem 0.9rem;
+    padding: 0 0.85rem;
+    border-left: 1px solid var(--glass-border);
+    border-right: 1px solid var(--glass-border);
+  }
+
+  .spec-item {
+    min-width: 0;
+  }
+
+  .spec-k {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .spec-v {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    word-break: break-word;
+  }
+
+  .row-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+    flex-shrink: 0;
+  }
+
+  .protocol-alert {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.85rem;
+    padding: 0.6rem 0.8rem;
+    border-radius: var(--radius-sm);
+    background: var(--warning-soft);
+    border: 1px solid var(--warning-border);
+    color: var(--warning);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .row-expand {
+    margin-top: 0.9rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--glass-border);
+  }
+
+  .row-expand-trigger {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--metal-silver);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .row-expand-trigger:hover {
+    color: var(--primary);
+  }
+
+  .row-expand-trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .row-expand-body {
+    margin-top: 0.75rem;
+    padding: 0.9rem;
+    background: rgba(26, 32, 42, 0.56);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    font-size: 0.83rem;
+    color: var(--text-secondary);
+  }
+
+  .expand-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem 1rem;
+  }
+
+  @media (max-width: 1160px) {
+    .row-main {
+      grid-template-columns: 1fr;
+    }
+    .row-specs {
+      border-left: 0;
+      border-right: 0;
+      border-top: 1px solid var(--glass-border);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 0.8rem 0;
+    }
+    .row-actions {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .row-specs,
+    .expand-grid {
+      grid-template-columns: 1fr;
+    }
+    .row-actions .btn {
+      flex: 1 1 auto;
+    }
+  }
+</style>

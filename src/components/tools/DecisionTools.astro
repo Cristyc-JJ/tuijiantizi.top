@@ -1,0 +1,331 @@
+---
+import { PLANS } from '@/data/plans';
+
+const serializedPlans = JSON.stringify(PLANS);
+---
+
+<div class="tools-grid" id="decision-tools">
+  <section class="glass-panel tool-card" data-glass-tilt="true" aria-labelledby="tool-budget-title">
+    <h3 id="tool-budget-title">工具 01：梯子预算计算器</h3>
+    <p class="tool-desc">输入月均预算、付费周期偏好与最低月流量需求，匹配库内已核验套餐。</p>
+    <div class="tool-form">
+      <label>
+        <span>月均预算上限（元）</span>
+        <input type="number" id="calc-budget" value="25" min="5" max="500" step="1" />
+      </label>
+      <label>
+        <span>期望周期</span>
+        <select id="calc-cycle">
+          <option value="all">全部周期</option>
+          <option value="月付">仅看月付/体验月付</option>
+          <option value="年付">仅看年付</option>
+          <option value="一次性不限时">一次性不限时</option>
+        </select>
+      </label>
+      <label>
+        <span>最低流量需求（GB）</span>
+        <input type="number" id="calc-traffic" value="50" min="10" max="2000" step="10" />
+      </label>
+    </div>
+    <div id="calc-budget-output" class="tool-output" aria-live="polite"></div>
+  </section>
+
+  <section class="glass-panel tool-card" data-glass-tilt="true" aria-labelledby="tool-traffic-title">
+    <h3 id="tool-traffic-title">工具 02：有效流量与混合倍率计算器</h3>
+    <p class="tool-desc">
+      固定倍率直接按除法换算；混合使用 1x 与高倍率专线节点时，按实际占比分段计算。
+    </p>
+    <div class="tool-form">
+      <label>
+        <span>套餐总流量（GB）</span>
+        <input type="number" id="eff-total-gb" value="120" min="10" max="5000" step="10" />
+      </label>
+      <label>
+        <span>高倍率节点占比（%）</span>
+        <input type="number" id="eff-high-ratio" value="30" min="0" max="100" step="5" />
+      </label>
+      <label>
+        <span>高倍率节点倍率（x）</span>
+        <input type="number" id="eff-high-mult" value="2" min="1" max="10" step="0.5" />
+      </label>
+    </div>
+    <div id="eff-traffic-output" class="tool-output" aria-live="polite"></div>
+  </section>
+
+  <section class="glass-panel tool-card" data-glass-tilt="true" aria-labelledby="tool-annual-title">
+    <h3 id="tool-annual-title">工具 03：年付成本与每月刷新换算器</h3>
+    <p class="tool-desc">
+      明确区分“每月刷新流量”与“一次性总量”，计算折合月均价与单 GB 标称成本。
+    </p>
+    <div class="tool-form">
+      <label>
+        <span>年付总价（元）</span>
+        <input type="number" id="ann-price" value="98" min="10" max="5000" step="1" />
+      </label>
+      <label>
+        <span>每月刷新流量（GB/月）</span>
+        <input type="number" id="ann-monthly-gb" value="45" min="5" max="2000" step="5" />
+      </label>
+    </div>
+    <div id="ann-output" class="tool-output" aria-live="polite"></div>
+  </section>
+
+  <section class="glass-panel tool-card tool-card-wide" data-glass-tilt="true" aria-labelledby="tool-filter-title">
+    <h3 id="tool-filter-title">工具 04：已核验套餐多条件筛选器</h3>
+    <p class="tool-desc">按价格区间、付费周期与流量规格实时筛选已核验套餐（不进行未经授权的智能排序）。</p>
+    <div class="tool-form tool-form-inline">
+      <label>
+        <span>最高价格（元）</span>
+        <input type="number" id="flt-max-price" value="100" min="10" max="1000" step="5" />
+      </label>
+      <label>
+        <span>付费周期</span>
+        <select id="flt-cycle">
+          <option value="all">全部</option>
+          <option value="体验月付">体验月付</option>
+          <option value="月付">月付</option>
+          <option value="年付">年付</option>
+          <option value="一次性不限时">一次性不限时</option>
+        </select>
+      </label>
+      <label>
+        <span>最低流量（GB）</span>
+        <input type="number" id="flt-min-gb" value="0" min="0" max="1000" step="10" />
+      </label>
+    </div>
+    <div id="flt-output" class="tool-output" aria-live="polite"></div>
+  </section>
+</div>
+
+<script is:inline define:vars={{ serializedPlans }}>
+  (function () {
+    const plans = JSON.parse(serializedPlans);
+
+    const bInput = document.getElementById('calc-budget');
+    const cInput = document.getElementById('calc-cycle');
+    const tInput = document.getElementById('calc-traffic');
+    const bOut = document.getElementById('calc-budget-output');
+
+    function updateBudget() {
+      if (!bInput || !cInput || !tInput || !bOut) return;
+      const budget = Number(bInput.value) || 0;
+      const cycle = cInput.value;
+      const minGb = Number(tInput.value) || 0;
+
+      const matched = plans.filter((p) => {
+        if (p.trafficGb === null || p.trafficGb < minGb) return false;
+        if (cycle === '月付' && p.cycle !== '月付' && p.cycle !== '体验月付') return false;
+        if (cycle === '年付' && p.cycle !== '年付') return false;
+        if (cycle === '一次性不限时' && p.cycle !== '一次性不限时') return false;
+        const monthly = p.effectiveMonthlyCostRmb ?? p.listPriceRmb;
+        return monthly <= budget;
+      });
+
+      if (matched.length === 0) {
+        bOut.innerHTML = '<p class="empty-msg">当前条件下暂无完全匹配的已核验明确流量套餐（另有 6 家品牌流量待官网面板核实）。</p>';
+        return;
+      }
+
+      bOut.innerHTML =
+        `<p>共匹配 <strong>${matched.length}</strong> 个已核验套餐：</p><ul class="tool-list">` +
+        matched
+          .slice(0, 6)
+          .map(
+            (p) =>
+              `<li><a href="/brands/${p.brandSlug}/">${p.brandName}</a> · ${p.planName}（${p.cycle}，¥${p.listPriceRmb}，${p.trafficGb}GB）</li>`
+          )
+          .join('') +
+        '</ul>';
+    }
+
+    [bInput, cInput, tInput].forEach((el) => el && el.addEventListener('input', updateBudget));
+    updateBudget();
+
+    const eTotal = document.getElementById('eff-total-gb');
+    const eRatio = document.getElementById('eff-high-ratio');
+    const eMult = document.getElementById('eff-high-mult');
+    const eOut = document.getElementById('eff-traffic-output');
+
+    function updateEffective() {
+      if (!eTotal || !eRatio || !eMult || !eOut) return;
+      const total = Math.max(0, Number(eTotal.value) || 0);
+      const rHigh = Math.min(100, Math.max(0, Number(eRatio.value) || 0)) / 100;
+      const rBase = 1 - rHigh;
+      const mult = Math.max(1, Number(eMult.value) || 1);
+      const weightedMult = rBase * 1 + rHigh * mult;
+      const usable = total / weightedMult;
+      eOut.innerHTML = `<p>综合加权倍率：<strong>${weightedMult.toFixed(2)}x</strong> · 实际可用下载流量约 <strong class="tabular-nums">${usable.toFixed(1)} GB</strong>（若全走 1x 节点则为 ${total} GB）。</p>`;
+    }
+
+    [eTotal, eRatio, eMult].forEach((el) => el && el.addEventListener('input', updateEffective));
+    updateEffective();
+
+    const aPrice = document.getElementById('ann-price');
+    const aGb = document.getElementById('ann-monthly-gb');
+    const aOut = document.getElementById('ann-output');
+
+    function updateAnnual() {
+      if (!aPrice || !aGb || !aOut) return;
+      const price = Math.max(0, Number(aPrice.value) || 0);
+      const gb = Math.max(1, Number(aGb.value) || 1);
+      const monthly = price / 12;
+      const annualTotalGb = gb * 12;
+      const perGb = monthly / gb;
+      aOut.innerHTML = `<p>折合月均：<strong class="tabular-nums">¥${monthly.toFixed(2)}/月</strong> · 全年累计刷新总量：<strong class="tabular-nums">${annualTotalGb} GB</strong>（每月上限 ${gb} GB）· 标称单 GB：<strong>¥${perGb.toFixed(3)}/GB</strong>。</p>`;
+    }
+
+    [aPrice, aGb].forEach((el) => el && el.addEventListener('input', updateAnnual));
+    updateAnnual();
+
+    const fPrice = document.getElementById('flt-max-price');
+    const fCycle = document.getElementById('flt-cycle');
+    const fMinGb = document.getElementById('flt-min-gb');
+    const fOut = document.getElementById('flt-output');
+
+    function updateFilter() {
+      if (!fPrice || !fCycle || !fMinGb || !fOut) return;
+      const maxP = Number(fPrice.value) || 9999;
+      const cyc = fCycle.value;
+      const minG = Number(fMinGb.value) || 0;
+
+      const list = plans.filter((p) => {
+        if (p.listPriceRmb > maxP) return false;
+        if (cyc !== 'all' && p.cycle !== cyc) return false;
+        if (minG > 0 && (p.trafficGb === null || p.trafficGb < minG)) return false;
+        return true;
+      });
+
+      if (list.length === 0) {
+        fOut.innerHTML = '<p class="empty-msg">未筛选到符合条件的套餐。</p>';
+        return;
+      }
+
+      fOut.innerHTML =
+        `<p>筛选结果（共 ${list.length} 项）：</p><div class="filter-chips">` +
+        list
+          .map(
+            (p) =>
+              `<a href="/brands/${p.brandSlug}/" class="filter-pill">${p.brandName} · ${p.planName} · ¥${p.listPriceRmb}（${p.trafficGb !== null ? p.trafficGb + 'GB' : '流量待核实'}）</a>`
+          )
+          .join('') +
+        '</div>';
+    }
+
+    [fPrice, fCycle, fMinGb].forEach((el) => el && el.addEventListener('input', updateFilter));
+    updateFilter();
+  })();
+</script>
+
+<style>
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .tool-card-wide {
+    grid-column: 1 / -1;
+  }
+
+  .tool-card h3 {
+    font-size: 1rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .tool-desc {
+    font-size: 0.82rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .tool-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .tool-form-inline {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .tool-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--metal-silver);
+  }
+
+  .tool-form input,
+  .tool-form select {
+    padding: 0.48rem 0.68rem;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    background: rgba(26, 32, 42, 0.72);
+    color: var(--text-primary);
+    font-size: 0.86rem;
+  }
+
+  .tool-form input:focus,
+  .tool-form select:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  .tool-output {
+    padding: 0.8rem;
+    border-radius: var(--radius-md);
+    background: rgba(26, 32, 42, 0.58);
+    border: 1px solid var(--glass-border);
+    font-size: 0.84rem;
+    color: var(--text-primary);
+  }
+
+  .tool-output p {
+    margin: 0 0 0.4rem;
+    color: var(--text-primary);
+  }
+
+  .tool-output p:last-child {
+    margin-bottom: 0;
+  }
+
+  .tool-list {
+    margin: 0.35rem 0 0;
+    padding-left: 1.1rem;
+  }
+
+  .filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.45rem;
+  }
+
+  .filter-pill {
+    display: inline-block;
+    padding: 0.32rem 0.65rem;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid var(--glass-border);
+    font-size: 0.78rem;
+    color: var(--text-primary);
+  }
+
+  .filter-pill:hover {
+    border-color: var(--primary);
+    color: #FFB094;
+  }
+
+  @media (max-width: 1080px) {
+    .tools-grid {
+      grid-template-columns: 1fr;
+    }
+    .tool-form-inline {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

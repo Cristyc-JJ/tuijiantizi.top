@@ -1,0 +1,264 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import type { BreadcrumbItem } from '@/components/seo/SeoHead.astro';
+import { SITE_NAME, SITE_URL } from '@/data/seo-keywords';
+
+export interface TocHeading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  h1: string;
+  category: string;
+  updatedDate: string;
+  charCount?: number;
+  headings?: TocHeading[];
+  breadcrumbs: BreadcrumbItem[];
+  canonical?: string;
+}
+
+const {
+  title,
+  description,
+  h1,
+  category,
+  updatedDate,
+  charCount,
+  headings = [],
+  breadcrumbs,
+  canonical,
+} = Astro.props;
+
+const tocItems = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: h1,
+  description,
+  datePublished: updatedDate,
+  dateModified: updatedDate,
+  inLanguage: 'zh-CN',
+  publisher: {
+    '@type': 'Organization',
+    name: SITE_NAME,
+    url: SITE_URL,
+  },
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonical || new URL(Astro.url.pathname, SITE_URL).toString(),
+  },
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogType="article"
+  breadcrumbs={breadcrumbs}
+  schemas={[articleSchema]}
+  updatedDate={updatedDate}
+  backdropIntensity="calm"
+>
+  <nav class="breadcrumb" aria-label="面包屑导航">
+    {breadcrumbs.map((b, idx) => (
+      <>
+        {idx > 0 && <span class="bc-sep" aria-hidden="true">/</span>}
+        {idx === breadcrumbs.length - 1 ? (
+          <span aria-current="page">{b.name}</span>
+        ) : (
+          <a href={b.url}>{b.name}</a>
+        )}
+      </>
+    ))}
+  </nav>
+
+  <div class="article-shell">
+    <article class="article-body glass-reading">
+      <header class="article-header">
+        <div class="article-meta">
+          <span class="badge badge-primary">{category}</span>
+          <span class="badge">更新日期：{updatedDate}</span>
+          {charCount && <span class="badge tabular-nums">正文约 {charCount.toLocaleString()} 字</span>}
+        </div>
+        <h1>{h1}</h1>
+        <p class="article-lead">{description}</p>
+      </header>
+
+      <div class="article-prose">
+        <slot />
+      </div>
+    </article>
+
+    {tocItems.length > 0 && (
+      <aside class="article-toc" aria-label="文章目录">
+        <p class="toc-title">本文目录</p>
+        <ul class="toc-list">
+          {tocItems.map((h) => (
+            <li class:list={[`toc-d${h.depth}`]}>
+              <a href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))}
+        </ul>
+        <div class="toc-related">
+          <p class="toc-title">快捷关联</p>
+          <a href="/brands/edge-node/">边缘节点（TOP 01）</a>
+          <a href="/compare/">多品牌对比台</a>
+          <a href="/plans/">套餐价格总表</a>
+        </div>
+      </aside>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .breadcrumb a {
+    color: var(--text-secondary);
+  }
+
+  .breadcrumb a:hover {
+    color: var(--primary);
+  }
+
+  .article-header {
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .article-lead {
+    font-size: 0.98rem;
+    color: var(--text-secondary);
+    margin-bottom: 0;
+  }
+
+  .article-prose {
+    max-width: 74ch;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .article-prose :global(h2) {
+    margin-top: 2.1rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--glass-border);
+    scroll-margin-top: 84px;
+  }
+
+  .article-prose :global(h3) {
+    margin-top: 1.45rem;
+    scroll-margin-top: 84px;
+  }
+
+  .article-prose :global(p),
+  .article-prose :global(li) {
+    color: var(--text-secondary);
+    line-height: 1.82;
+  }
+
+  .article-prose :global(strong) {
+    color: var(--text-primary);
+  }
+
+  .article-prose :global(a) {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .article-prose :global(table) {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 1.35rem 0;
+    font-size: 0.87rem;
+  }
+
+  .article-prose :global(th),
+  .article-prose :global(td) {
+    border: 1px solid var(--glass-border);
+    padding: 0.65rem 0.8rem;
+    text-align: left;
+  }
+
+  .article-prose :global(th) {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  .article-prose :global(blockquote) {
+    margin: 1.25rem 0;
+    padding: 0.9rem 1.15rem;
+    border-left: 3px solid var(--primary);
+    background: rgba(255, 113, 61, 0.08);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    color: var(--text-primary);
+  }
+
+  .toc-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.6rem;
+  }
+
+  .toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.25rem;
+  }
+
+  .toc-list li {
+    margin-bottom: 0.42rem;
+    line-height: 1.45;
+  }
+
+  .toc-d3 {
+    padding-left: 0.85rem;
+    font-size: 0.8rem;
+  }
+
+  .toc-list a {
+    color: var(--text-secondary);
+  }
+
+  .toc-list a:hover {
+    color: var(--text-primary);
+  }
+
+  .toc-related {
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--glass-border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+  }
+</style>

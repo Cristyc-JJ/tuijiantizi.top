@@ -1,0 +1,372 @@
+---
+import { BRANDS, FEATURED_BRAND } from '@/data/brands';
+import { LAST_VERIFIED_DATE } from '@/data/seo-keywords';
+import LiquidReflection from '@/components/glass/LiquidReflection.astro';
+import Icon from '@/components/common/Icon.astro';
+
+interface Props {
+  h1: string;
+}
+
+const { h1 } = Astro.props;
+---
+
+<section class="hero-3d-shell glass-panel liquid-sheen-bar" id="sec-01-hero">
+  <LiquidReflection tone="silver" />
+
+  <div class="hero-grid">
+    <!-- Left Column: Core SEO & Consumer Decision Copy -->
+    <div class="hero-left">
+      <div class="hero-badges">
+        <span class="badge badge-primary">推荐梯子榜 · 2026–2027</span>
+        <span class="badge badge-silver tabular-nums">已收录 {BRANDS.length} 家品牌</span>
+        <span class="badge tabular-nums">更新：{LAST_VERIFIED_DATE}</span>
+      </div>
+
+      <h1>{h1}</h1>
+
+      <p class="hero-intro">
+        推荐梯子榜围绕2026–2027年度梯子推荐与消费决策需求，系统整理并持续核验12家主流机场品牌的公开资料。针对不同用户在高速访问、晚高峰稳定、客户端好用与高性价比方面的实际诉求，本站重点介绍唯一商业主推品牌「边缘节点」，同时完整收录极连云、光年梯、速界、快狸、可信云等11家品牌。每家均拆解月付体验、年付折算与不限时套餐价格，核对月度流量配额、节点倍率规则、IPLC/IEPL专线架构及Clash/Shadowrocket等客户端兼容边界，帮助低预算入门、轻办公与多设备用户按预算理性选型。全站最近一次资料核验更新于2026-12-16，所有未确认参数均如实标注待核实。
+      </p>
+
+      <div class="hero-cta-row">
+        <a href="/rankings/" class="btn btn-primary">
+          <span>查看梯子推荐榜</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+        <a href="/compare/" class="btn btn-glass">
+          <Icon name="compare" size={16} />
+          <span>比较梯子套餐</span>
+        </a>
+        <a href="/brands/edge-node/" class="btn btn-glass hero-edge-btn">
+          <span>边缘节点档案</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Column: 3D Multi-Layered Smoked Glass & Chrome Ranking Apparatus -->
+    <div class="hero-right">
+      <div class="rig-stage" id="hero-3d-rig">
+        <!-- Back refraction halo -->
+        <div class="rig-halo" aria-hidden="true"></div>
+        <div class="rig-orbit" aria-hidden="true"></div>
+
+        <!-- Central Glass Pedestal with 3D 01 -->
+        <div class="rig-core-card">
+          <LiquidReflection tone="orange" />
+          <div class="rig-core-top">
+            <span class="badge badge-primary">TOP 01 · 唯一重点主推</span>
+            <span class="rig-status tabular-nums">{FEATURED_BRAND.lastVerifiedDate}</span>
+          </div>
+
+          <div class="rig-numeral-stage">
+            <span class="rank-numeral rank-numeral-orange rig-01">01</span>
+            <div class="rig-brand-lockup">
+              <img
+                src={FEATURED_BRAND.logoPath}
+                alt={`${FEATURED_BRAND.name} 标识`}
+                width="52"
+                height="52"
+                class="rig-logo"
+              />
+              <div>
+                <div class="rig-brand-name">{FEATURED_BRAND.name}</div>
+                <div class="rig-brand-en">{FEATURED_BRAND.englishName}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rig-core-specs">
+            <div>
+              <span>月付参考</span>
+              <strong class="tabular-nums">¥22/月（体验 ¥15）</strong>
+            </div>
+            <div>
+              <span>专线架构</span>
+              <strong>全线 IPLC · 1x 倍率</strong>
+            </div>
+          </div>
+
+          <div class="rig-core-actions">
+            <a href="/brands/edge-node/" class="btn btn-glass btn-sm">档案核验</a>
+            <a
+              href={FEATURED_BRAND.registerUrl}
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              class="btn btn-primary btn-sm"
+            >
+              <span>前往注册</span>
+              <Icon name="external" size={13} />
+            </a>
+          </div>
+        </div>
+
+        <!-- Surrounding Translucent Floating Info Plates -->
+        <a href="/brands/" class="float-plate plate-tl">
+          <span class="plate-k">收录规模</span>
+          <strong class="tabular-nums">12 家机场品牌库</strong>
+        </a>
+
+        <a href="/plans/" class="float-plate plate-tr">
+          <span class="plate-k">套餐入口</span>
+          <strong>月付 / 年付 / 不限时</strong>
+        </a>
+
+        <a href="/compare/" class="float-plate plate-bl">
+          <span class="plate-k">决策工具</span>
+          <strong>2–5 家横向比较</strong>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-3d-shell {
+    padding: 2rem;
+    margin-bottom: 2.25rem;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.95fr);
+    gap: 2.25rem;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero-intro {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    margin: 1rem 0 1.4rem;
+  }
+
+  .hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  /* 3D Apparatus */
+  .hero-right {
+    perspective: 1200px;
+    padding: 1.25rem 0.5rem;
+  }
+
+  .rig-stage {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.2s ease-out;
+    padding: 3.25rem 0.75rem 3.5rem;
+  }
+
+  .rig-halo {
+    position: absolute;
+    inset: 6% 8%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 107, 56, 0.26) 0%, rgba(226, 232, 240, 0.14) 50%, transparent 74%);
+    filter: blur(24px);
+    transform: translateZ(-40px);
+  }
+
+  .rig-orbit {
+    position: absolute;
+    inset: 4% 4%;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(226, 232, 240, 0.28);
+    transform: rotateX(68deg) translateZ(-20px);
+    animation: orbit-spin 22s linear infinite;
+  }
+
+  @keyframes orbit-spin {
+    from { transform: rotateX(68deg) rotateZ(0deg); }
+    to { transform: rotateX(68deg) rotateZ(360deg); }
+  }
+
+  .rig-core-card {
+    position: relative;
+    background: linear-gradient(155deg, rgba(68, 79, 100, 0.88) 0%, rgba(42, 50, 65, 0.88) 60%, rgba(58, 44, 46, 0.90) 100%);
+    border: 1.5px solid var(--primary-border);
+    border-top-color: rgba(255, 255, 255, 0.52);
+    border-radius: var(--radius-xl);
+    padding: 1.35rem;
+    box-shadow: var(--shadow-glass-featured);
+    transform: translateZ(24px);
+    animation: core-breathe 6s ease-in-out infinite;
+  }
+
+  @keyframes core-breathe {
+    0%, 100% { transform: translateZ(24px) translateY(0px); }
+    50% { transform: translateZ(30px) translateY(-4px); }
+  }
+
+  .rig-core-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .rig-status {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  .rig-numeral-stage {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 0 0.9rem;
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .rig-01 {
+    font-size: clamp(3rem, 5vw, 4.2rem);
+    letter-spacing: -0.05em;
+  }
+
+  .rig-brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .rig-logo {
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14);
+  }
+
+  .rig-brand-name {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .rig-brand-en {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--metal-silver);
+  }
+
+  .rig-core-specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 0.9rem 0 1.05rem;
+  }
+
+  .rig-core-specs span {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .rig-core-specs strong {
+    font-size: 0.84rem;
+    color: var(--text-primary);
+  }
+
+  .rig-core-actions {
+    display: flex;
+    gap: 0.6rem;
+  }
+
+  .rig-core-actions .btn {
+    flex: 1 1 auto;
+  }
+
+  /* Surrounding Floating Plates */
+  .float-plate {
+    position: absolute;
+    background: linear-gradient(145deg, rgba(68, 79, 100, 0.90), rgba(40, 47, 60, 0.94));
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    border-bottom-color: var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: 0.48rem 0.78rem;
+    box-shadow: 0 14px 28px rgba(10, 14, 22, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    backdrop-filter: blur(14px);
+    transform: translateZ(46px);
+    z-index: 4;
+  }
+
+  .float-plate:hover {
+    border-color: var(--primary);
+  }
+
+  .plate-k {
+    display: block;
+    font-size: 0.68rem;
+    color: var(--muted);
+  }
+
+  .float-plate strong {
+    font-size: 0.78rem;
+    color: var(--text-primary);
+  }
+
+  .plate-tl {
+    top: 0;
+    left: 0;
+  }
+
+  .plate-tr {
+    top: 0;
+    right: 0;
+  }
+
+  .plate-bl {
+    bottom: 0;
+    left: 16px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rig-orbit,
+    .rig-core-card {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 1120px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero-right {
+      max-width: 520px;
+      margin: 0 auto;
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hero-3d-shell {
+      padding: 1.2rem;
+    }
+    .rig-stage {
+      padding: 0;
+    }
+    .float-plate {
+      position: static;
+      transform: none;
+      margin-top: 0.6rem;
+      display: inline-flex;
+      flex-direction: column;
+      margin-right: 0.5rem;
+    }
+    .rig-orbit {
+      display: none;
+    }
+  }
+</style>

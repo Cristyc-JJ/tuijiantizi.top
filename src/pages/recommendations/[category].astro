@@ -1,0 +1,190 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/common/Icon.astro';
+import { CATEGORY_RANKINGS } from '@/data/rankings';
+import { SEO_PAGES, LAST_VERIFIED_DATE } from '@/data/seo-keywords';
+
+export function getStaticPaths() {
+  return Object.keys(CATEGORY_RANKINGS).map((category) => ({
+    params: { category },
+  }));
+}
+
+const { category } = Astro.params;
+const meta = CATEGORY_RANKINGS[category];
+const seo = SEO_PAGES[meta.route];
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  canonical={seo.canonical}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '梯子推荐排行榜', url: '/rankings/' },
+    { name: meta.shortTitle, url: meta.route },
+  ]}
+  updatedDate={LAST_VERIFIED_DATE}
+>
+  <section class="glass-panel cat-hero">
+    <div class="meta-line">
+      <span class="badge badge-primary">分类梯子推荐 · {meta.shortTitle}</span>
+      <span class:list={['badge', meta.hasObjectiveRanking ? 'badge-primary' : 'badge-warning']}>
+        {meta.hasObjectiveRanking ? '具备可计算筛选依据' : '客观测试证据待补（不生成虚假排名）'}
+      </span>
+    </div>
+    <h1>{seo.h1}</h1>
+    <p>{meta.criteriaSummary}</p>
+    <div class="rule-box">
+      <strong>核验边界说明：</strong>{meta.evidenceRule}
+    </div>
+  </section>
+
+  <section class="cat-list">
+    {meta.items.map((item, idx) => (
+      <article class="glass-panel cat-item" data-glass-tilt="true">
+        <div class="cat-item-left">
+          <span class:list={['rank-numeral cat-idx', { 'rank-numeral-orange': idx === 0 && meta.hasObjectiveRanking }]}>
+            {meta.hasObjectiveRanking ? String(idx + 1).padStart(2, '0') : '—'}
+          </span>
+          <div class="cat-logo-box">
+            <img src={item.brand.logoPath} alt={item.brand.name} width="44" height="44" />
+          </div>
+          <div>
+            <h3>
+              <a href={`/brands/${item.brand.slug}/`}>{item.brand.name}</a>
+              <span class="en-sub">{item.brand.englishName}</span>
+            </h3>
+            <p class="reason-text">{item.reason}</p>
+          </div>
+        </div>
+
+        <div class="cat-item-right">
+          <div class="metric-pill">
+            <span>{item.metricLabel}</span>
+            <strong class="tabular-nums">{item.metricValue}</strong>
+          </div>
+          <div class="cat-btns">
+            <a href={`/brands/${item.brand.slug}/`} class="btn btn-glass btn-sm">详情</a>
+            <a
+              href={item.brand.registerUrl}
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              class="btn btn-primary btn-sm"
+            >
+              <span>注册</span>
+              <Icon name="external" size={13} />
+            </a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </section>
+</BaseLayout>
+
+<style>
+  .cat-hero {
+    margin-bottom: 1.5rem;
+  }
+  .meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.75rem;
+  }
+  .rule-box {
+    padding: 0.8rem 1rem;
+    background: rgba(255, 113, 61, 0.08);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    font-size: 0.86rem;
+    color: var(--text-primary);
+  }
+  .cat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+  .cat-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.15rem 1.3rem;
+  }
+  .cat-item-left {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 0;
+  }
+  .cat-idx {
+    font-size: 1.5rem;
+    min-width: 2.1rem;
+    flex-shrink: 0;
+  }
+  .cat-logo-box {
+    padding: 0.25rem;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    flex-shrink: 0;
+  }
+  .cat-item-left h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.05rem;
+  }
+  .cat-item-left h3 a {
+    color: var(--text-primary);
+  }
+  .cat-item-left h3 a:hover {
+    color: var(--primary);
+  }
+  .en-sub {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-left: 0.35rem;
+  }
+  .reason-text {
+    margin: 0;
+    font-size: 0.85rem;
+  }
+  .cat-item-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+  }
+  .metric-pill {
+    text-align: right;
+  }
+  .metric-pill span {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  .metric-pill strong {
+    font-size: 0.9rem;
+    color: var(--primary-hover);
+  }
+  .cat-btns {
+    display: flex;
+    gap: 0.45rem;
+  }
+  @media (max-width: 760px) {
+    .cat-item {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .cat-item-right {
+      width: 100%;
+      justify-content: space-between;
+      border-top: 1px solid var(--glass-border);
+      padding-top: 0.75rem;
+    }
+    .metric-pill {
+      text-align: left;
+    }
+  }
+</style>

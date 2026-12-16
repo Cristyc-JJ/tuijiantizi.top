@@ -1,0 +1,88 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SEO_PAGES, LAST_VERIFIED_DATE } from '@/data/seo-keywords';
+
+const seo = SEO_PAGES['/guides/'];
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  canonical={seo.canonical}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '选购与使用指南', url: '/guides/' },
+  ]}
+  updatedDate={LAST_VERIFIED_DATE}
+>
+  <section class="glass-panel page-intro">
+    <span class="badge badge-primary">梯子选择与使用指南</span>
+    <h1>{seo.h1}</h1>
+    <p>
+      本指南中心将选购流程、客户端配置与线路倍率知识拆分为可核验的操作清单，帮助初次购买或跨平台迁移的用户降低踩坑概率。
+    </p>
+  </section>
+
+  <section class="glass-panel section-block" id="buying">
+    <h2>一、梯子选购五步核对清单</h2>
+    <ol>
+      <li><strong>明确月度真实用量：</strong>轻度网页检索通常 30–50GB/月；日常视频与多设备办公建议预留 100–200GB/月。</li>
+      <li><strong>确认客户端兼容模式：</strong>核对商家是否提供 Clash / Mihomo / Shadowrocket 通用订阅，或仅提供专用客户端。</li>
+      <li><strong>核对流量倍率与重置周期：</strong>确认年付是否为“每月刷新”而非“全年总量”，并警惕高倍率节点隐性消耗。</li>
+      <li><strong>坚持先月付实测：</strong>优先选择 ¥15–¥25 档位月付测试本地宽带晚高峰体验，再评估是否转向季付或年付。</li>
+      <li><strong>核对注册入口协议与退款条款：</strong>留意入口是否为 HTTPS（如遇 HTTP 入口切勿复用重要密码），确认是否支持退款。</li>
+    </ol>
+  </section>
+
+  <section class="glass-panel section-block" id="clients">
+    <h2>二、主流平台与客户端推荐选型</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>操作系统</th>
+            <th>主流通用客户端</th>
+            <th>核心注意事项</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Windows / macOS</td>
+            <td>Clash Verge Rev / Mihomo Party / v2rayN / FlClash</td>
+            <td>若需使用 VLESS Reality 或 Hysteria 2，需确认内核为 Mihomo 或 sing-box</td>
+          </tr>
+          <tr>
+            <td>iOS / iPadOS</td>
+            <td>Shadowrocket / Loon / Stash / Quantumult X</td>
+            <td>需要海外区 Apple ID 下载；导入通用订阅前注意开启规则分流</td>
+          </tr>
+          <tr>
+            <td>Android</td>
+            <td>Clash Meta for Android / FlClash / v2rayNG / sing-box</td>
+            <td>注意关闭系统电池优化防止后台断连，切换 5G/Wi-Fi 时开启自动重连</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="glass-panel section-block" id="network">
+    <h2>三、线路架构与流量倍率速查</h2>
+    <ul>
+      <li><strong>IPLC（国际私有租用线路）：</strong>点对点物理专线直达境外机房，不经过公网拥塞节点，但成本较高。</li>
+      <li><strong>IEPL（以太网国际专线）：</strong>基于二层内网专线传输，常见于国内 BGP 入口转发至香港/日本落地，兼顾延迟与多线容灾。</li>
+      <li><strong>BGP 多线中转：</strong>通过国内多线 BGP 入口优化三网回程路由，入门价格较低，但极端晚高峰仍可能受公网波动影响。</li>
+    </ul>
+    <p>进一步深入阅读：<a href="/articles/">进入原创深度文章中心 →</a></p>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-intro,
+  .section-block {
+    margin-bottom: 1.5rem;
+  }
+  .page-intro h1 {
+    margin-top: 0.65rem;
+  }
+</style>
