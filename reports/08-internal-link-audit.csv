@@ -90,7 +90,7 @@
 /2026/,/methodology/,OK
 /2026/,/updates/,OK
 /2026/,/faq/,OK
-/2026/,/sitemap-index.xml,OK
+/2026/,/sitemap.xml,OK
 /2026/,/rss.xml,OK
 /2027/,/,OK
 /2027/,/,OK
@@ -177,7 +177,7 @@
 /2027/,/methodology/,OK
 /2027/,/updates/,OK
 /2027/,/faq/,OK
-/2027/,/sitemap-index.xml,OK
+/2027/,/sitemap.xml,OK
 /2027/,/rss.xml,OK
 /404.html,/,OK
 /404.html,/,OK
@@ -264,7 +264,7 @@
 /404.html,/methodology/,OK
 /404.html,/updates/,OK
 /404.html,/faq/,OK
-/404.html,/sitemap-index.xml,OK
+/404.html,/sitemap.xml,OK
 /404.html,/rss.xml,OK
 /articles/a01-effective-traffic-real-cost/,/,OK
 /articles/a01-effective-traffic-real-cost/,/,OK
@@ -359,7 +359,7 @@
 /articles/a01-effective-traffic-real-cost/,/methodology/,OK
 /articles/a01-effective-traffic-real-cost/,/updates/,OK
 /articles/a01-effective-traffic-real-cost/,/faq/,OK
-/articles/a01-effective-traffic-real-cost/,/sitemap-index.xml,OK
+/articles/a01-effective-traffic-real-cost/,/sitemap.xml,OK
 /articles/a01-effective-traffic-real-cost/,/rss.xml,OK
 /articles/a02-large-traffic-usage-log-adjustment/,/,OK
 /articles/a02-large-traffic-usage-log-adjustment/,/,OK
@@ -451,7 +451,7 @@
 /articles/a02-large-traffic-usage-log-adjustment/,/methodology/,OK
 /articles/a02-large-traffic-usage-log-adjustment/,/updates/,OK
 /articles/a02-large-traffic-usage-log-adjustment/,/faq/,OK
-/articles/a02-large-traffic-usage-log-adjustment/,/sitemap-index.xml,OK
+/articles/a02-large-traffic-usage-log-adjustment/,/sitemap.xml,OK
 /articles/a02-large-traffic-usage-log-adjustment/,/rss.xml,OK
 /articles/a03-low-price-tizi-hidden-costs/,/,OK
 /articles/a03-low-price-tizi-hidden-costs/,/,OK
@@ -539,7 +539,7 @@
 /articles/a03-low-price-tizi-hidden-costs/,/methodology/,OK
 /articles/a03-low-price-tizi-hidden-costs/,/updates/,OK
 /articles/a03-low-price-tizi-hidden-costs/,/faq/,OK
-/articles/a03-low-price-tizi-hidden-costs/,/sitemap-index.xml,OK
+/articles/a03-low-price-tizi-hidden-costs/,/sitemap.xml,OK
 /articles/a03-low-price-tizi-hidden-costs/,/rss.xml,OK
 /articles/a04-annual-tizi-breakeven-analysis/,/,OK
 /articles/a04-annual-tizi-breakeven-analysis/,/,OK
@@ -632,7 +632,7 @@
 /articles/a04-annual-tizi-breakeven-analysis/,/methodology/,OK
 /articles/a04-annual-tizi-breakeven-analysis/,/updates/,OK
 /articles/a04-annual-tizi-breakeven-analysis/,/faq/,OK
-/articles/a04-annual-tizi-breakeven-analysis/,/sitemap-index.xml,OK
+/articles/a04-annual-tizi-breakeven-analysis/,/sitemap.xml,OK
 /articles/a04-annual-tizi-breakeven-analysis/,/rss.xml,OK
 /articles/a05-onetime-traffic-low-frequency-ledger/,/,OK
 /articles/a05-onetime-traffic-low-frequency-ledger/,/,OK
@@ -740,7 +740,7 @@
 /articles/a05-onetime-traffic-low-frequency-ledger/,/methodology/,OK
 /articles/a05-onetime-traffic-low-frequency-ledger/,/updates/,OK
 /articles/a05-onetime-traffic-low-frequency-ledger/,/faq/,OK
-/articles/a05-onetime-traffic-low-frequency-ledger/,/sitemap-index.xml,OK
+/articles/a05-onetime-traffic-low-frequency-ledger/,/sitemap.xml,OK
 /articles/a05-onetime-traffic-low-frequency-ledger/,/rss.xml,OK
 /articles/a06-promo-code-vs-renewal-cost/,/,OK
 /articles/a06-promo-code-vs-renewal-cost/,/,OK
@@ -833,7 +833,7 @@
 /articles/a06-promo-code-vs-renewal-cost/,/methodology/,OK
 /articles/a06-promo-code-vs-renewal-cost/,/updates/,OK
 /articles/a06-promo-code-vs-renewal-cost/,/faq/,OK
-/articles/a06-promo-code-vs-renewal-cost/,/sitemap-index.xml,OK
+/articles/a06-promo-code-vs-renewal-cost/,/sitemap.xml,OK
 /articles/a06-promo-code-vs-renewal-cost/,/rss.xml,OK
 /articles/cheap-vs-value-tizi-cost/,/,OK
 /articles/cheap-vs-value-tizi-cost/,/,OK
@@ -923,7 +923,7 @@
 /articles/cheap-vs-value-tizi-cost/,/methodology/,OK
 /articles/cheap-vs-value-tizi-cost/,/updates/,OK
 /articles/cheap-vs-value-tizi-cost/,/faq/,OK
-/articles/cheap-vs-value-tizi-cost/,/sitemap-index.xml,OK
+/articles/cheap-vs-value-tizi-cost/,/sitemap.xml,OK
 /articles/cheap-vs-value-tizi-cost/,/rss.xml,OK
 /articles/client-subscription-setup/,/,OK
 /articles/client-subscription-setup/,/,OK
@@ -1013,7 +1013,7 @@
 /articles/client-subscription-setup/,/methodology/,OK
 /articles/client-subscription-setup/,/updates/,OK
 /articles/client-subscription-setup/,/faq/,OK
-/articles/client-subscription-setup/,/sitemap-index.xml,OK
+/articles/client-subscription-setup/,/sitemap.xml,OK
 /articles/client-subscription-setup/,/rss.xml,OK
 /articles/,/,OK
 /articles/,/,OK
@@ -1125,7 +1125,7 @@
 /articles/,/methodology/,OK
 /articles/,/updates/,OK
 /articles/,/faq/,OK
-/articles/,/sitemap-index.xml,OK
+/articles/,/sitemap.xml,OK
 /articles/,/rss.xml,OK
 /articles/iplc-iepl-bgp-stability/,/,OK
 /articles/iplc-iepl-bgp-stability/,/,OK
@@ -1215,7 +1215,7 @@
 /articles/iplc-iepl-bgp-stability/,/methodology/,OK
 /articles/iplc-iepl-bgp-stability/,/updates/,OK
 /articles/iplc-iepl-bgp-stability/,/faq/,OK
-/articles/iplc-iepl-bgp-stability/,/sitemap-index.xml,OK
+/articles/iplc-iepl-bgp-stability/,/sitemap.xml,OK
 /articles/iplc-iepl-bgp-stability/,/rss.xml,OK
 /articles/tizi-budget-allocation-guide/,/,OK
 /articles/tizi-budget-allocation-guide/,/,OK
@@ -1304,7 +1304,7 @@
 /articles/tizi-budget-allocation-guide/,/methodology/,OK
 /articles/tizi-budget-allocation-guide/,/updates/,OK
 /articles/tizi-budget-allocation-guide/,/faq/,OK
-/articles/tizi-budget-allocation-guide/,/sitemap-index.xml,OK
+/articles/tizi-budget-allocation-guide/,/sitemap.xml,OK
 /articles/tizi-budget-allocation-guide/,/rss.xml,OK
 /articles/tizi-buying-checklist-and-risks/,/,OK
 /articles/tizi-buying-checklist-and-risks/,/,OK
@@ -1393,7 +1393,7 @@
 /articles/tizi-buying-checklist-and-risks/,/methodology/,OK
 /articles/tizi-buying-checklist-and-risks/,/updates/,OK
 /articles/tizi-buying-checklist-and-risks/,/faq/,OK
-/articles/tizi-buying-checklist-and-risks/,/sitemap-index.xml,OK
+/articles/tizi-buying-checklist-and-risks/,/sitemap.xml,OK
 /articles/tizi-buying-checklist-and-risks/,/rss.xml,OK
 /articles/tizi-glossary-and-protocols/,/,OK
 /articles/tizi-glossary-and-protocols/,/,OK
@@ -1481,7 +1481,7 @@
 /articles/tizi-glossary-and-protocols/,/methodology/,OK
 /articles/tizi-glossary-and-protocols/,/updates/,OK
 /articles/tizi-glossary-and-protocols/,/faq/,OK
-/articles/tizi-glossary-and-protocols/,/sitemap-index.xml,OK
+/articles/tizi-glossary-and-protocols/,/sitemap.xml,OK
 /articles/tizi-glossary-and-protocols/,/rss.xml,OK
 /articles/tizi-network-troubleshooting/,/,OK
 /articles/tizi-network-troubleshooting/,/,OK
@@ -1570,7 +1570,7 @@
 /articles/tizi-network-troubleshooting/,/methodology/,OK
 /articles/tizi-network-troubleshooting/,/updates/,OK
 /articles/tizi-network-troubleshooting/,/faq/,OK
-/articles/tizi-network-troubleshooting/,/sitemap-index.xml,OK
+/articles/tizi-network-troubleshooting/,/sitemap.xml,OK
 /articles/tizi-network-troubleshooting/,/rss.xml,OK
 /articles/tizi-tuijian-buying-guide/,/,OK
 /articles/tizi-tuijian-buying-guide/,/,OK
@@ -1661,7 +1661,7 @@
 /articles/tizi-tuijian-buying-guide/,/methodology/,OK
 /articles/tizi-tuijian-buying-guide/,/updates/,OK
 /articles/tizi-tuijian-buying-guide/,/faq/,OK
-/articles/tizi-tuijian-buying-guide/,/sitemap-index.xml,OK
+/articles/tizi-tuijian-buying-guide/,/sitemap.xml,OK
 /articles/tizi-tuijian-buying-guide/,/rss.xml,OK
 /brands/dalaoyun/,/,OK
 /brands/dalaoyun/,/,OK
@@ -1745,7 +1745,7 @@
 /brands/dalaoyun/,/methodology/,OK
 /brands/dalaoyun/,/updates/,OK
 /brands/dalaoyun/,/faq/,OK
-/brands/dalaoyun/,/sitemap-index.xml,OK
+/brands/dalaoyun/,/sitemap.xml,OK
 /brands/dalaoyun/,/rss.xml,OK
 /brands/edge-node/,/,OK
 /brands/edge-node/,/,OK
@@ -1829,7 +1829,7 @@
 /brands/edge-node/,/methodology/,OK
 /brands/edge-node/,/updates/,OK
 /brands/edge-node/,/faq/,OK
-/brands/edge-node/,/sitemap-index.xml,OK
+/brands/edge-node/,/sitemap.xml,OK
 /brands/edge-node/,/rss.xml,OK
 /brands/guangnianti/,/,OK
 /brands/guangnianti/,/,OK
@@ -1913,7 +1913,7 @@
 /brands/guangnianti/,/methodology/,OK
 /brands/guangnianti/,/updates/,OK
 /brands/guangnianti/,/faq/,OK
-/brands/guangnianti/,/sitemap-index.xml,OK
+/brands/guangnianti/,/sitemap.xml,OK
 /brands/guangnianti/,/rss.xml,OK
 /brands/huanqiuti/,/,OK
 /brands/huanqiuti/,/,OK
@@ -1997,7 +1997,7 @@
 /brands/huanqiuti/,/methodology/,OK
 /brands/huanqiuti/,/updates/,OK
 /brands/huanqiuti/,/faq/,OK
-/brands/huanqiuti/,/sitemap-index.xml,OK
+/brands/huanqiuti/,/sitemap.xml,OK
 /brands/huanqiuti/,/rss.xml,OK
 /brands/,/,OK
 /brands/,/,OK
@@ -2104,7 +2104,7 @@
 /brands/,/methodology/,OK
 /brands/,/updates/,OK
 /brands/,/faq/,OK
-/brands/,/sitemap-index.xml,OK
+/brands/,/sitemap.xml,OK
 /brands/,/rss.xml,OK
 /brands/jilianyun/,/,OK
 /brands/jilianyun/,/,OK
@@ -2188,7 +2188,7 @@
 /brands/jilianyun/,/methodology/,OK
 /brands/jilianyun/,/updates/,OK
 /brands/jilianyun/,/faq/,OK
-/brands/jilianyun/,/sitemap-index.xml,OK
+/brands/jilianyun/,/sitemap.xml,OK
 /brands/jilianyun/,/rss.xml,OK
 /brands/kexinyun/,/,OK
 /brands/kexinyun/,/,OK
@@ -2272,7 +2272,7 @@
 /brands/kexinyun/,/methodology/,OK
 /brands/kexinyun/,/updates/,OK
 /brands/kexinyun/,/faq/,OK
-/brands/kexinyun/,/sitemap-index.xml,OK
+/brands/kexinyun/,/sitemap.xml,OK
 /brands/kexinyun/,/rss.xml,OK
 /brands/kuaili/,/,OK
 /brands/kuaili/,/,OK
@@ -2356,7 +2356,7 @@
 /brands/kuaili/,/methodology/,OK
 /brands/kuaili/,/updates/,OK
 /brands/kuaili/,/faq/,OK
-/brands/kuaili/,/sitemap-index.xml,OK
+/brands/kuaili/,/sitemap.xml,OK
 /brands/kuaili/,/rss.xml,OK
 /brands/liulianyun/,/,OK
 /brands/liulianyun/,/,OK
@@ -2440,7 +2440,7 @@
 /brands/liulianyun/,/methodology/,OK
 /brands/liulianyun/,/updates/,OK
 /brands/liulianyun/,/faq/,OK
-/brands/liulianyun/,/sitemap-index.xml,OK
+/brands/liulianyun/,/sitemap.xml,OK
 /brands/liulianyun/,/rss.xml,OK
 /brands/shandianshu/,/,OK
 /brands/shandianshu/,/,OK
@@ -2524,7 +2524,7 @@
 /brands/shandianshu/,/methodology/,OK
 /brands/shandianshu/,/updates/,OK
 /brands/shandianshu/,/faq/,OK
-/brands/shandianshu/,/sitemap-index.xml,OK
+/brands/shandianshu/,/sitemap.xml,OK
 /brands/shandianshu/,/rss.xml,OK
 /brands/shenxing/,/,OK
 /brands/shenxing/,/,OK
@@ -2608,7 +2608,7 @@
 /brands/shenxing/,/methodology/,OK
 /brands/shenxing/,/updates/,OK
 /brands/shenxing/,/faq/,OK
-/brands/shenxing/,/sitemap-index.xml,OK
+/brands/shenxing/,/sitemap.xml,OK
 /brands/shenxing/,/rss.xml,OK
 /brands/sujie/,/,OK
 /brands/sujie/,/,OK
@@ -2692,7 +2692,7 @@
 /brands/sujie/,/methodology/,OK
 /brands/sujie/,/updates/,OK
 /brands/sujie/,/faq/,OK
-/brands/sujie/,/sitemap-index.xml,OK
+/brands/sujie/,/sitemap.xml,OK
 /brands/sujie/,/rss.xml,OK
 /brands/yunjiexian/,/,OK
 /brands/yunjiexian/,/,OK
@@ -2776,7 +2776,7 @@
 /brands/yunjiexian/,/methodology/,OK
 /brands/yunjiexian/,/updates/,OK
 /brands/yunjiexian/,/faq/,OK
-/brands/yunjiexian/,/sitemap-index.xml,OK
+/brands/yunjiexian/,/sitemap.xml,OK
 /brands/yunjiexian/,/rss.xml,OK
 /compare/,/,OK
 /compare/,/,OK
@@ -2859,7 +2859,7 @@
 /compare/,/methodology/,OK
 /compare/,/updates/,OK
 /compare/,/faq/,OK
-/compare/,/sitemap-index.xml,OK
+/compare/,/sitemap.xml,OK
 /compare/,/rss.xml,OK
 /faq/,/,OK
 /faq/,/,OK
@@ -2942,7 +2942,7 @@
 /faq/,/methodology/,OK
 /faq/,/updates/,OK
 /faq/,/faq/,OK
-/faq/,/sitemap-index.xml,OK
+/faq/,/sitemap.xml,OK
 /faq/,/rss.xml,OK
 /guides/,/,OK
 /guides/,/,OK
@@ -3026,7 +3026,7 @@
 /guides/,/methodology/,OK
 /guides/,/updates/,OK
 /guides/,/faq/,OK
-/guides/,/sitemap-index.xml,OK
+/guides/,/sitemap.xml,OK
 /guides/,/rss.xml,OK
 /,/,OK
 /,/,OK
@@ -3206,7 +3206,7 @@
 /,/methodology/,OK
 /,/updates/,OK
 /,/faq/,OK
-/,/sitemap-index.xml,OK
+/,/sitemap.xml,OK
 /,/rss.xml,OK
 /methodology/,/,OK
 /methodology/,/,OK
@@ -3289,7 +3289,7 @@
 /methodology/,/methodology/,OK
 /methodology/,/updates/,OK
 /methodology/,/faq/,OK
-/methodology/,/sitemap-index.xml,OK
+/methodology/,/sitemap.xml,OK
 /methodology/,/rss.xml,OK
 /plans/,/,OK
 /plans/,/,OK
@@ -3403,7 +3403,7 @@
 /plans/,/methodology/,OK
 /plans/,/updates/,OK
 /plans/,/faq/,OK
-/plans/,/sitemap-index.xml,OK
+/plans/,/sitemap.xml,OK
 /plans/,/rss.xml,OK
 /rankings/,/,OK
 /rankings/,/,OK
@@ -3526,7 +3526,7 @@
 /rankings/,/methodology/,OK
 /rankings/,/updates/,OK
 /rankings/,/faq/,OK
-/rankings/,/sitemap-index.xml,OK
+/rankings/,/sitemap.xml,OK
 /rankings/,/rss.xml,OK
 /recommendations/cheap/,/,OK
 /recommendations/cheap/,/,OK
@@ -3633,7 +3633,7 @@
 /recommendations/cheap/,/methodology/,OK
 /recommendations/cheap/,/updates/,OK
 /recommendations/cheap/,/faq/,OK
-/recommendations/cheap/,/sitemap-index.xml,OK
+/recommendations/cheap/,/sitemap.xml,OK
 /recommendations/cheap/,/rss.xml,OK
 /recommendations/easy-to-use/,/,OK
 /recommendations/easy-to-use/,/,OK
@@ -3740,7 +3740,7 @@
 /recommendations/easy-to-use/,/methodology/,OK
 /recommendations/easy-to-use/,/updates/,OK
 /recommendations/easy-to-use/,/faq/,OK
-/recommendations/easy-to-use/,/sitemap-index.xml,OK
+/recommendations/easy-to-use/,/sitemap.xml,OK
 /recommendations/easy-to-use/,/rss.xml,OK
 /recommendations/speed/,/,OK
 /recommendations/speed/,/,OK
@@ -3835,7 +3835,7 @@
 /recommendations/speed/,/methodology/,OK
 /recommendations/speed/,/updates/,OK
 /recommendations/speed/,/faq/,OK
-/recommendations/speed/,/sitemap-index.xml,OK
+/recommendations/speed/,/sitemap.xml,OK
 /recommendations/speed/,/rss.xml,OK
 /recommendations/stable/,/,OK
 /recommendations/stable/,/,OK
@@ -3930,7 +3930,7 @@
 /recommendations/stable/,/methodology/,OK
 /recommendations/stable/,/updates/,OK
 /recommendations/stable/,/faq/,OK
-/recommendations/stable/,/sitemap-index.xml,OK
+/recommendations/stable/,/sitemap.xml,OK
 /recommendations/stable/,/rss.xml,OK
 /recommendations/value/,/,OK
 /recommendations/value/,/,OK
@@ -4025,7 +4025,7 @@
 /recommendations/value/,/methodology/,OK
 /recommendations/value/,/updates/,OK
 /recommendations/value/,/faq/,OK
-/recommendations/value/,/sitemap-index.xml,OK
+/recommendations/value/,/sitemap.xml,OK
 /recommendations/value/,/rss.xml,OK
 /search/,/,OK
 /search/,/,OK
@@ -4108,7 +4108,7 @@
 /search/,/methodology/,OK
 /search/,/updates/,OK
 /search/,/faq/,OK
-/search/,/sitemap-index.xml,OK
+/search/,/sitemap.xml,OK
 /search/,/rss.xml,OK
 /updates/,/,OK
 /updates/,/,OK
@@ -4204,5 +4204,5 @@
 /updates/,/methodology/,OK
 /updates/,/updates/,OK
 /updates/,/faq/,OK
-/updates/,/sitemap-index.xml,OK
+/updates/,/sitemap.xml,OK
 /updates/,/rss.xml,OK

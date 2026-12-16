@@ -3,4 +3,5 @@ Allow: /
 Disallow: /404
 Disallow: /404.html
 
+Sitemap: https://tuijiantizi.top/sitemap.xml
 Sitemap: https://tuijiantizi.top/sitemap-index.xml

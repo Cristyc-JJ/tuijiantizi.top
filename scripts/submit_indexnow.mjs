@@ -4,7 +4,7 @@ import path from 'node:path';
 const HOST = 'tuijiantizi.top';
 const KEY = 'a8f4c2e91b7d40328e5f1a9c3b6d7e24';
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
-const SITEMAP_PATH = path.resolve('dist/sitemap-0.xml');
+const SITEMAP_PATH = path.resolve('dist/sitemap.xml');
 const CACHE_PATH = path.resolve('reports/indexnow_submitted.json');
 
 const confirmProd = process.argv.includes('--confirm-production');
